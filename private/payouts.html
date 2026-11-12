@@ -258,6 +258,15 @@ function ensureData(){
     if(b)b.vals=clone(SEED[2026].items.find(x=>x.id==='bank').vals);
     st.sheetBankFix=true;
   }
+  // 2026-11-12: pontos banki adatok – október végi (mai) tartozás 135 362,32 lei, novemberi részlet 1210,97 lei, kamat 8,17%
+  if(!st.bankKamat2611){
+    const b=st[2026].items.find(x=>x.id==='bank');
+    if(b)b.vals[9]=135362.32;
+    st.bankAnchor={y:2026,m:9,v:135362.32};
+    st.resztAnchor={y:2026,m:10,v:1210.97};
+    st.loanRate=8.17; st.loanAmt=135362.32;
+    st.bankKamat2611=true; st.v=Date.now();
+  }
   // Kártyák sorrendje (húzással módosítható), hiányzó kulcsok a végére kerülnek
   const cur=Array.isArray(st.order)?st.order.filter(k=>PANEL_KEYS.includes(k)):[];
   st.order=[...cur,...PANEL_KEYS.filter(k=>!cur.includes(k))];
@@ -394,27 +403,38 @@ function syncHitel(){
     for(let k=0;k<12;k++)if(h.vals[k]!=null&&!(st.keepEmpty&&st.keepEmpty[r.id+':'+k]))r.vals[k]=h.vals[k];
   }
 }
-// Bank egyenleg: a nyitóegyenlegtől (2026 július) minden hónapban levonja a csökkentés összegét
-// Bank egyenleg: a kézzel megadott hónap (kiinduló pont) után a csökkentés szerint számol
-// Bank egyenleg: kiinduló hónap után csökkentés + részlet vonódik le.
+// Bank (UniCredit) hitel – annuitás, fix futamidő:
+// - az egyenleg a hó végi tartozás; a részletből csak a tőkerész csökkenti, a kamat (előző hó végi egyenleg × kamat/12) nem
+// - a havi részlet a megadott hónaptól indul (pl. 2026 nov. 1210,97); ebből és a tartozásból kiszámolja a hátralévő futamidőt
+// - előtörlesztés (Csökkentés) után választható (st.prepayMode):
+//   'rata' (alap): a következő hónaptól a részlet újraszámolódik, a futamidő marad
+//   'ido': a részlet fix marad, a futamidő rövidül
+const annuity=(L,r,n)=>n<=0?L:(r?L*r/(1-Math.pow(1+r,-n)):L/n);
 // Ha a maradék kisebb, mint egy rendes csökkentés, az utolsó hónapban egyszerre fizetjük ki, utána nincs több csökkentés/részlet.
+let bankInt={}, bankInfo={n:null,end:null};
 function syncBank(){
   const a=st.bankAnchor||{y:2026,m:7,v:null};
+  const an=st.resztAnchor||{y:2026,m:10,v:1210.97};
   const seq=[];
   for(const y of [2026,2027,2028])for(let k=0;k<12;k++)seq.push([y,k]);
   if(!st.csokOrig)st.csokOrig={};
-  let prev=null, started=false, ended=false;
+  const rate=(st.loanRate??8.17)/100/12;
+  bankInt={};bankInfo={n:null,end:null};
+  let prev=null, started=false, ended=false, last=null, n=null;
   for(const [y,k] of seq){
     const bk=st[y].items.find(x=>x.id==='bank');
     const c=st[y].items.find(x=>x.id==='csokentes');
     const hr=st[y].items.find(x=>x.id==='havireszlet');
     if(!bk||!c)continue;
     const key=y+':'+k;
-    if(y===a.y&&k===a.m){if(a.v!=null)bk.vals[k]=a.v;prev=bk.vals[k];started=true;ended=prev<=0;continue;}
-    if(!started)continue;
+    // kamat: az előző hónap végi egyenleg után (a kiinduló pont előtti hónapokra is, tájékoztatásul)
+    if(last!=null&&hr&&hr.vals[k])bankInt[key]=last*rate;
+    if(y===a.y&&k===a.m){if(a.v!=null)bk.vals[k]=a.v;prev=bk.vals[k];last=prev;started=true;ended=prev<=0;continue;}
+    if(!started){if(bk.vals[k]!=null)last=bk.vals[k];continue;}
     // a korábban módosított csökkentés visszaáll az eredetire, majd újraszámoljuk
     if(!ended&&(key in st.csokOrig)){c.vals[k]=st.csokOrig[key];delete st.csokOrig[key];}
     const keepB=st.keepEmpty&&st.keepEmpty[bk.id+':'+k];
+    const keepH=hr&&st.keepEmpty&&st.keepEmpty[hr.id+':'+k];
     if(ended){
       if(!(key in st.csokOrig))st.csokOrig[key]=c.vals[k];
       c.vals[k]=null;
@@ -422,42 +442,40 @@ function syncBank(){
       if(!keepB)bk.vals[k]=0;
       continue;
     }
+    const int=prev*rate;
+    // havi részlet: a megadott hónapban a beírt összeg, utána annuitás a maradék tartozásból
+    if(hr&&!keepH){
+      if(y===an.y&&k===an.m){n=an.v>int?Math.max(1,Math.round(-Math.log(1-int/an.v)/Math.log(1+rate))):1;hr.vals[k]=an.v;}
+      else if(n!=null)hr.vals[k]=(st.prepayMode||'rata')==='rata'?Math.round(annuity(prev,rate,n)*100)/100:an.v;
+    }
     const red=c.vals[k]||0, inst=(hr&&hr.vals[k])||0;
-    const normal=prev-red-inst;
-    if(normal<=0||normal<red){
-      // utolsó hónap: a maradékot egyszerre fizetjük
-      const instF=Math.min(inst,prev), redF=prev-instF;
+    bankInt[key]=inst?int:null;
+    const normal=prev-red-(inst-int);
+    if(n!=null)n--;
+    if(normal<=0.005||normal<red){
+      // utolsó hónap: a maradékot (kamattal) egyszerre fizetjük
+      const owed=prev+int, instF=Math.min(inst,owed), redF=owed-instF;
       st.csokOrig[key]=c.vals[k];
-      c.vals[k]=redF>0?redF:null;
-      if(hr)hr.vals[k]=instF>0?instF:null;
+      c.vals[k]=redF>0?Math.round(redF*100)/100:null;
+      if(hr)hr.vals[k]=instF>0?Math.round(instF*100)/100:null;
       if(!keepB)bk.vals[k]=0;
-      prev=0;ended=true;
+      prev=0;last=0;ended=true;bankInfo={n:0,end:[y,k]};
       continue;
     }
-    if(!keepB)bk.vals[k]=normal;
-    prev=normal;
+    if(!keepB)bk.vals[k]=Math.round(normal*100)/100;
+    prev=normal;last=normal;
+  }
+  // 2028 utánra: további előtörlesztés nélkül, fix részlettel meddig tart még
+  if(!ended&&n!=null){
+    let c=n;
+    if((st.prepayMode||'rata')==='ido'){c=0;if(an.v>prev*rate){let L=prev;while(L>0.005&&c<600){L=L*(1+rate)-an.v;c++;}}}
+    const t=2028*12+11+c;bankInfo={n:c,end:[Math.floor(t/12),t%12],inst:(st.prepayMode||'rata')==='rata'?annuity(prev,rate,c):an.v};
   }
 }
-// Havi részlet (bank): 2026 októbertől havonta 44 lei csökken (szeptemberi értéktől indul)
-const resztLep=()=>(st.resztLep??44);
-function stepRow(){return `<div class="grp">Havi részlet</div><div class="row"><span class="n">Összeg (lei), kiválasztott hónap</span><input type="number" inputmode="decimal" step="any" id="resztAnc" value="${(st.resztAnchor||{v:1211}).v}" style="width:110px"></div><div class="row"><span class="n">Csökkenés havonta (lei)</span><input type="number" inputmode="decimal" step="any" id="resztLep" value="${st.resztLep??44}" style="width:110px"></div><div class="row"><span class="n">Hitel összege (lei)</span><input type="number" inputmode="decimal" step="any" id="loanAmt" value="${st.loanAmt??131621}" style="width:110px"></div><div class="row"><span class="n">Kamat (%/év)</span><input type="number" inputmode="decimal" step="any" id="loanRate" value="${st.loanRate??8.17}" style="width:110px"></div>`;}
-
-// Havi részlet: az egyenleg adott %-a (októbertől), így az egyenleggel együtt csökken
-// Havi részlet: a kézzel megadott hónap a kiinduló (lei), a többi hónap ugyanebből az arányból az egyenleggel együtt csökken
-// Havi részlet: a kiválasztott hónap összege (1211), utána havonta a beállított lépéssel (44 lei) csökken
-// Hitel és részlet: a részlet havonta a beállított lépéssel (44 lei) csökken; a hitel a kamat és a részlet tőkerésze szerint fogy
-function syncInstallment(){
-  const an=st.resztAnchor||{y:2026,m:9,v:1211};
-  const L0=st.loanAmt??131621, r=(st.loanRate??8.17)/100/12;
-  let L=L0, idx=0;
-  const step=st.resztLep??44;
-  for(const y of [2026,2027,2028])for(let k=0;k<12;k++){
-    if(y<an.y||(y===an.y&&k<an.m))continue;
-    const inst=Math.max(0,an.v-step*idx);idx++;
-    const h=st[y].items.find(x=>x.id==='havireszlet');
-    if(h&&!(st.keepEmpty&&st.keepEmpty[h.id+':'+k]))h.vals[k]=Math.round(inst);
-    L=Math.max(0,L-(inst-L*r));
-  }
+function stepRow(){
+  const an=st.resztAnchor||{v:1210.97};
+  const info=bankInfo.end?`Utolsó részlet: ${MON[bankInfo.end[1]]} ${bankInfo.end[0]}`+(bankInfo.n?` (2028 után még ${bankInfo.n} hónap, ~${fmtN(bankInfo.inst)} lei/hó, ha nincs több előtörlesztés)`:''):'';
+  return `<div class="grp">Havi részlet</div><div class="row"><span class="n">Részlet (lei), ${an.y?MON[an.m]+' '+an.y:'kiválasztott hónap'}</span><input type="number" inputmode="decimal" step="any" id="resztAnc" value="${an.v}" style="width:110px"></div><div class="row"><span class="n">Kamat (%/év)</span><input type="number" inputmode="decimal" step="any" id="loanRate" value="${st.loanRate??8.17}" style="width:110px"></div><div class="row"><span class="n">Előtörlesztés után</span><select id="prepayMode" style="width:auto"><option value="rata"${(st.prepayMode||'rata')==='rata'?' selected':''}>a részlet csökken</option><option value="ido"${st.prepayMode==='ido'?' selected':''}>a futamidő rövidül</option></select></div><div class="muted" style="margin-top:6px">${(st.prepayMode||'rata')==='rata'?'Előtörlesztés után a következő hónaptól kisebb a részlet, a futamidő marad.':'A részlet fix marad, az előtörlesztés a futamidőt rövidíti.'} ${info}</div>`;
 }
 let showPhone=false;
 function phonePanel(){
@@ -475,7 +493,6 @@ function activateSubs(){
 }
 function render(){
   activateSubs();
-  syncInstallment();
   syncBank();
   syncHitel();
   document.getElementById('year').value=year;
@@ -531,14 +548,17 @@ function fxPanel(){
 function bankPanel(){
   const b=st[year].items.find(x=>x.id==='bank'), c=st[year].items.find(x=>x.id==='csokentes'), h=st[year].items.find(x=>x.id==='havireszlet');
   const cell=(v)=>v==null?'–':fmtN(v);
-  const rows=MON.map((n,k)=>`<tr${k===m?' style="font-weight:700"':''}><td>${n}</td><td class="num">${cell(b.vals[k])}</td><td class="num">${cell(c.vals[k])}</td><td class="num">${cell(h.vals[k])}</td></tr>`).join('');
+  const iv=k=>bankInt[year+':'+k], tv=k=>(iv(k)!=null&&h.vals[k])?h.vals[k]-iv(k):null;
+  const rows=MON.map((n,k)=>`<tr${k===m?' style="font-weight:700"':''}><td>${n}</td><td class="num">${cell(b.vals[k])}</td><td class="num">${cell(c.vals[k])}</td><td class="num">${cell(h.vals[k])}</td><td class="num">${cell(iv(k))}</td><td class="num">${cell(tv(k))}</td></tr>`).join('');
   const known=b.vals.map((v,k)=>[v,k]).filter(([v])=>v!=null);
   const first=known.length?known[0][0]:0, last=known.length?known[known.length-1][0]:0;
   const sumC=c.vals.reduce((a,v)=>a+(v||0),0), sumH=h.vals.reduce((a,v)=>a+(v||0),0);
+  const sumI=MON.reduce((a,_,k)=>a+(iv(k)||0),0), sumT=MON.reduce((a,_,k)=>a+(tv(k)||0),0);
   return `<div class="panel"><h2>Bank – éves kimutatás (${year})</h2>
-    <div class="cards" style="margin-bottom:12px">${card('Év eleje',first)}${card('Év vége',last)}${card('Csökkentés összesen',sumC)}${card('Havi részlet összesen',sumH)}</div>
-    <div class="tablewrap"><table style="min-width:420px"><thead><tr><th>Hó</th><th>Bank egyenleg</th><th>Csökkentés</th><th>Havi részlet</th></tr></thead><tbody>${rows}
-    <tr class="tot"><td>Összesen / év vége</td><td class="num">${cell(last)}</td><td class="num">${cell(sumC)}</td><td class="num">${cell(sumH)}</td></tr></tbody></table></div></div>`;
+    <div class="cards" style="margin-bottom:12px">${card('Év eleje',first)}${card('Év vége',last)}${card('Csökkentés összesen',sumC)}${card('Havi részlet összesen',sumH)}${card('Ebből kamat',sumI)}</div>
+    <div class="tablewrap"><table style="min-width:620px"><thead><tr><th>Hó</th><th>Bank egyenleg (hó vége)</th><th>Csökkentés</th><th>Havi részlet</th><th>Ebből kamat</th><th>Ebből tőke</th></tr></thead><tbody>${rows}
+    <tr class="tot"><td>Összesen / év vége</td><td class="num">${cell(last)}</td><td class="num">${cell(sumC)}</td><td class="num">${cell(sumH)}</td><td class="num">${cell(sumI)}</td><td class="num">${cell(sumT)}</td></tr></tbody></table></div>
+    <div class="muted">A havi részletből csak a tőkerész csökkenti a tartozást, a kamat (${String(st.loanRate??8.17).replace('.',',')}%/év) az előző hónap végi egyenleg után számol. A csökkentést (pl. 5000 lei) előre kalkulálja, írd át, ha más összeget teszel be.</div></div>`;
 }
 function laciPanel(){
 
@@ -727,6 +747,7 @@ document.addEventListener('change',e=>{
     st[year].laciPay[+t.dataset.lpay]=(v===null||isNaN(v))?null:v;
     save();render();return;
   }
+  if(t.id==='prepayMode'){st.prepayMode=t.value;save();render();return;}
   if(t.id==='resztAnc'){
     const v=Number(t.value.replace(',','.'));
     st.resztAnchor={y:year,m:m,v:isNaN(v)?0:v};

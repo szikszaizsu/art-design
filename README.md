@@ -77,3 +77,12 @@ Jelenleg az **egész oldal noindex** (`public/_headers`, `/*` szabály). Ha az o
 indexelni kell, azt a blokkot kell törölni, és a `robots.txt` / `sitemap.xml`
 címeit `https://szikszaizsu.com/`-ra átírni. A `/demo-site-*` és `/weboldalak/*`
 mindig noindex marad.
+
+## Payouts – Bank (UniCredit hitel)
+
+A `private/payouts.html` Bank része annuitással számol (2026-11-12 óta):
+a bank egyenleg a hó végi tartozás, a részletből csak a tőkerész csökkenti
+(kamat = előző hó végi egyenleg × kamat/12, alap 8,17%). A Csökkentés
+(előtörlesztés) után a Bank kártya választója szerint vagy a részlet
+csökken (alap, a futamidő marad), vagy a futamidő rövidül (fix részlet).
+Kiinduló pont: 2026 október vége 135 362,32 lei, novemberi részlet 1210,97 lei.
