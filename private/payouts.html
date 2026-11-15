@@ -491,6 +491,11 @@ function activateSubs(){
   }
   st.subs=st.subsM[key];
 }
+// Módosítás után a későbbi hónapok is az aktuális listát kapják
+function subsChanged(){
+  const key=year+'-'+String(m+1).padStart(2,'0');
+  for(const k of Object.keys(st.subsM))if(k>key)st.subsM[k]=clone(st.subs);
+}
 function render(){
   activateSubs();
   syncBank();
@@ -687,11 +692,13 @@ document.addEventListener('click',e=>{
     const amt=Number(document.getElementById('sAmt').value);
     if(!name)return;
     st.subs.push({n:name,e:isNaN(amt)?0:amt});
+    subsChanged();
   }
   else if(a==='subdel'){
     const s=st.subs[+b.dataset.i];
     if(!s||!confirm(`Törlöd: ${s.n}?`))return;
     st.subs.splice(+b.dataset.i,1);
+    subsChanged();
   }
   else if(a==='reset'){
     if(!confirm('Visszaáll az eredeti sheet-adatokra? Minden módosítás elvész.'))return;
@@ -733,7 +740,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.subname!==undefined){
     const sub=st.subs[+t.dataset.subname];
     const v=t.value.trim();
-    if(sub&&v)sub.n=v;
+    if(sub&&v){sub.n=v;subsChanged();}
     save();render();return;
   }
   if(t.dataset.name!==undefined){
@@ -771,7 +778,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.sub!==undefined){
     const s=st.subs[+t.dataset.sub];
     const v=Number(t.value.replace(',','.'));
-    if(s)s.e=isNaN(v)?0:v;
+    if(s){s.e=isNaN(v)?0:v;subsChanged();}
     save();render();
   }
 });
