@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.szikszaizsu.app",
+    "sha256_cert_fingerprints": ["AC:1E:09:17:46:23:F8:CE:60:73:58:EB:E3:20:67:52:A5:E2:17:2E:7E:80:54:49:23:FF:DC:0C:21:7B:3C:C4"]
+  }
+}]
