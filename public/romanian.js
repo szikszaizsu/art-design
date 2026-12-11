@@ -274,4 +274,5 @@ window.portfolioRomanian = {
   'Message me on WhatsApp': 'Scrie-mi pe WhatsApp',
   '← Landing pages': '← Landing page-uri',
   'A ready-made, mobile-first page you can launch with just a few text changes.': 'O pagină gata de folosit, creată pentru mobil, pe care o lansezi schimbând doar câteva texte.',
+  'Short product and ad videos for companies. You can find them all on TikTok.': 'Videoclipuri scurte de produs și reclame pentru companii. Le găsești pe toate pe TikTok.',
 };
