@@ -1,0 +1,89 @@
+/* Pixelpin – modern réteg a főoldalon (2026-12-11).
+   Sorrend: styles.css → pixelpin.css → modern.css. Sok régi szabály !important, ezért itt is az. */
+
+:root { --mx-red: #c43a3a; --mx-btn-bg: #111111; --mx-btn-fg: #ffffff; --mx-field: rgba(255, 255, 255, .7); --mx-line: rgba(17, 17, 17, .14); }
+:root[data-theme="dark"] { --mx-btn-bg: #f1f1f2; --mx-btn-fg: #111111; --mx-field: rgba(255, 255, 255, .04); --mx-line: rgba(255, 255, 255, .16); }
+
+/* ---------- 1. Nyitókép ---------- */
+.hv-hero-solo .hv-lead { color: var(--ink) !important; letter-spacing: -.01em; }
+.hv-hero-solo .hv-lead .hv-hl { color: var(--mx-red) !important; }
+
+/* gombok: teli fő gomb + keretes másodlagos gomb */
+.hv-hero-solo .hv-links { gap: 14px !important; align-items: center; }
+:root .hv-hero-solo .hv-links a,
+:root #services .hv-links a,
+:root .hv-contact .contact-form .button {
+  display: inline-flex !important; align-items: center; gap: 10px; padding: 15px 28px !important;
+  border: 1px solid var(--mx-btn-bg) !important; border-radius: 999px !important;
+  background: var(--mx-btn-bg) !important; color: var(--mx-btn-fg) !important;
+  font: 600 .95rem/1 "Inter", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important;
+  text-decoration: none !important; opacity: 1 !important; box-shadow: none !important;
+  transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease !important;
+}
+:root .hv-hero-solo .hv-links a.hv-muted { background: transparent !important; color: var(--ink) !important; border-color: var(--mx-line) !important; }
+:root .hv-hero-solo .hv-links a:hover, :root .hv-hero-solo .hv-links a:focus-visible,
+:root #services .hv-links a:hover, :root #services .hv-links a:focus-visible,
+:root .hv-contact .contact-form .button:hover, :root .hv-contact .contact-form .button:focus-visible {
+  background: var(--mx-red) !important; border-color: var(--mx-red) !important; color: #fff !important; opacity: 1 !important; transform: translateY(-2px) !important;
+}
+:root .hv-hero-solo .hv-links a.hv-muted:hover, :root .hv-hero-solo .hv-links a.hv-muted:focus-visible { background: transparent !important; color: var(--mx-red) !important; border-color: var(--mx-red) !important; }
+
+/* ---------- 2. Munkakártyák ---------- */
+#work .work-cards { counter-reset: wc; }
+#work .work-card {
+  position: relative; counter-increment: wc; border-top-width: 1px !important; border-top-color: var(--mx-line) !important;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s ease, box-shadow .35s ease !important;
+}
+#work .work-card::after {
+  content: counter(wc, decimal-leading-zero); position: absolute; top: 26px; right: 28px;
+  font: 600 .8rem/1 "Inter", sans-serif; letter-spacing: .12em; color: var(--muted); opacity: .7; transition: color .35s ease, opacity .35s ease;
+}
+#work .work-card:hover, #work .work-card:focus-within { transform: translateY(-6px); border-color: var(--mx-red) !important; box-shadow: 0 22px 44px rgba(0, 0, 0, .12) !important; }
+:root[data-theme="dark"] #work .work-card:hover, :root[data-theme="dark"] #work .work-card:focus-within { box-shadow: 0 22px 44px rgba(0, 0, 0, .55) !important; }
+#work .work-card:hover::after, #work .work-card:focus-within::after { color: var(--mx-red); opacity: 1; }
+/* az egész kártya kattintható: a „Megnézem” link kiterjed a kártyára */
+#work .work-langs a { position: static !important; display: inline-flex !important; flex-direction: row; align-items: center; justify-content: center; gap: 8px; height: 46px !important; }
+#work .work-langs a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+#work .work-card { border-radius: 22px; }
+#work .work-langs a::after { content: "↗"; display: inline-block; transition: transform .3s ease; }
+#work .work-card:hover .work-langs a { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--paper, #fff) !important; }
+#work .work-card:hover .work-langs a::after { transform: translate(2px, -2px); }
+
+/* ---------- 3. Beúszás görgetéskor (modern.js teszi fel a mx-reveal osztályt) ---------- */
+.mx-reveal main > .hv-block:not(.hv-hero) { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.mx-reveal main > .hv-block.mx-in { opacity: 1; transform: none; }
+.mx-reveal #work .work-card, .mx-reveal #services .hv-svc { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+.mx-reveal #work.mx-in .work-card, .mx-reveal #services.mx-in .hv-svc { opacity: 1; transform: none; }
+.mx-reveal #work.mx-in .work-card:nth-child(2), .mx-reveal #services.mx-in .hv-svc:nth-child(2) { transition-delay: .12s; }
+.mx-reveal #work.mx-in .work-card:nth-child(3), .mx-reveal #services.mx-in .hv-svc:nth-child(3) { transition-delay: .24s; }
+.mx-reveal #work.mx-in .work-card:hover { transition-delay: 0s; transform: translateY(-6px); }
+
+/* ---------- 4. Egységesebb betűk, kevesebb ritkított nagybetű ---------- */
+.hv .hv-label, .hv-contact .eyebrow { letter-spacing: .14em !important; font-size: .72rem !important; }
+.hv-proof { text-transform: none !important; letter-spacing: 0 !important; font-size: .92rem !important; font-weight: 500 !important; }
+.hv-wa { text-transform: none !important; letter-spacing: 0 !important; font-size: .95rem !important; font-weight: 600 !important; }
+.hv-videos-link { text-transform: none !important; letter-spacing: 0 !important; font-size: .95rem !important; }
+
+/* ---------- 5. Kapcsolat űrlap ---------- */
+.hv-contact .contact-form label { text-transform: none !important; letter-spacing: 0 !important; font-size: .9rem !important; font-weight: 600 !important; color: var(--ink); }
+.hv-contact .contact-form input, .hv-contact .contact-form textarea {
+  margin-top: 8px !important; padding: 15px 18px !important; border: 1px solid var(--mx-line) !important; border-radius: 14px !important;
+  background: var(--mx-field) !important; color: var(--ink) !important; font: 400 1rem/1.5 "Inter", sans-serif !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.hv-contact .contact-form textarea { resize: vertical; min-height: 140px; }
+.hv-contact .contact-form input:focus, .hv-contact .contact-form textarea:focus { outline: none; border-color: var(--mx-red) !important; box-shadow: 0 0 0 4px rgba(196, 58, 58, .15); }
+.hv-contact .contact-form .button { margin-top: 8px; }
+
+/* ---------- 6. Partnerlogók végtelenített sávban ---------- */
+.hv-logos.mx-marquee { display: block !important; overflow: hidden; padding: 44px 0 12px !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.mx-marquee .mx-track > * { margin-right: 96px; }
+.mx-marquee .mx-track { display: flex; align-items: center; gap: 0; width: max-content; animation: mxMarquee 36s linear infinite; }
+.mx-marquee:hover .mx-track { animation-play-state: paused; }
+@keyframes mxMarquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-marquee .mx-track { animation: none; }
+  #work .work-card, #work .work-card:hover { transform: none !important; }
+}
