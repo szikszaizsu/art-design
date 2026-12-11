@@ -50,8 +50,8 @@
 #work .work-card:hover .work-langs a::after { transform: translate(2px, -2px); }
 
 /* ---------- 3. Beúszás görgetéskor (modern.js teszi fel a mx-reveal osztályt) ---------- */
-.mx-reveal main > .hv-block:not(.hv-hero) { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
-.mx-reveal main > .hv-block.mx-in { opacity: 1; transform: none; }
+.mx-reveal .mx-r { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.mx-reveal .mx-r.mx-in { opacity: 1; transform: none; }
 .mx-reveal #work .work-card, .mx-reveal #services .hv-svc { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
 .mx-reveal #work.mx-in .work-card, .mx-reveal #services.mx-in .hv-svc { opacity: 1; transform: none; }
 .mx-reveal #work.mx-in .work-card:nth-child(2), .mx-reveal #services.mx-in .hv-svc:nth-child(2) { transition-delay: .12s; }
@@ -87,3 +87,59 @@
   .mx-marquee .mx-track { animation: none; }
   #work .work-card, #work .work-card:hover { transform: none !important; }
 }
+
+/* =====================================================================
+   7. Egységes aloldalak (2026-12-11) – minden oldalon betöltődik
+   ===================================================================== */
+/* címkék, vissza-link */
+.eyebrow { letter-spacing: .14em !important; font-size: .72rem !important; }
+.back-link { color: var(--muted) !important; font-size: .9rem !important; transition: color .2s ease; }
+.back-link:hover, .back-link:focus-visible { color: var(--mx-red) !important; }
+.detail-meta span, .lp-chip { border-radius: 999px; }
+
+/* gombok: teli fő gomb mindenhol */
+:root .button, :root .lp-cta, :root .lp-buy .button {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; width: auto;
+  padding: 15px 28px !important; border: 1px solid var(--mx-btn-bg) !important; border-radius: 999px !important;
+  background: var(--mx-btn-bg) !important; color: var(--mx-btn-fg) !important; opacity: 1 !important;
+  font: 600 .95rem/1 "Inter", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; text-decoration: none !important;
+  transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease !important;
+}
+:root .button:hover, :root .button:focus-visible, :root .lp-cta:hover, :root .lp-cta:focus-visible {
+  background: var(--mx-red) !important; border-color: var(--mx-red) !important; color: #fff !important; transform: translateY(-2px) !important; opacity: 1 !important;
+}
+
+/* kártyák (weboldalak, landing pagek, kategóriák): finom emelkedés, piros keret */
+.work-card { position: relative; border-top-width: 1px !important; border-top-color: var(--mx-line) !important;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s ease, box-shadow .35s ease !important; }
+.work-card:hover, .work-card:focus-within { transform: translateY(-6px); border-color: var(--mx-red) !important; box-shadow: 0 22px 44px rgba(0, 0, 0, .12) !important; }
+:root[data-theme="dark"] .work-card:hover, :root[data-theme="dark"] .work-card:focus-within { box-shadow: 0 22px 44px rgba(0, 0, 0, .55) !important; }
+.work-langs a { transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.work-langs a:hover, .work-langs a:focus-visible { background: var(--mx-red) !important; border-color: var(--mx-red) !important; color: #fff !important; }
+.category-card { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.category-card:hover, .category-card:focus-visible { transform: translateY(-6px); }
+.category-card img { transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease !important; }
+.category-card:hover img { box-shadow: 0 22px 44px rgba(0, 0, 0, .18); }
+.category-card strong { color: var(--ink); transition: color .2s ease; }
+.category-card:hover strong { color: var(--mx-red); }
+/* 3 kategória egy sorban (kézműves oldal) */
+.category-list.category-list-three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 760px) { .category-list.category-list-three { grid-template-columns: minmax(0, 1fr) !important; } }
+/* képrács: lekerekített sarkok, finom nagyítás */
+.gallery-grid img, .gallery-grid figure { border-radius: 16px; overflow: hidden; }
+.gallery-grid img { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.gallery-grid a:hover img, .gallery-grid figure:hover img { transform: scale(1.03); }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card:hover, .category-card:hover, .button:hover, .lp-cta:hover { transform: none !important; }
+}
+
+/* landing pagek gyűjtőoldal: a fejléc középre, mint a többi aloldalon */
+.lp-top { text-align: center; }
+.lp-top .back-link { display: table !important; margin: 0 auto 28px !important; }
+.lp-top h1 { font-size: clamp(2.6rem, 5vw, 4.2rem) !important; }
+.lp-top .lp-intro { margin-left: auto; margin-right: auto; max-width: 560px; }
+/* másodlagos (keretes) gomb */
+:root .lp-call { display: inline-flex; align-items: center; padding: 15px 24px !important; border: 1px solid var(--mx-line) !important; border-radius: 999px !important;
+  background: transparent !important; color: var(--ink) !important; font: 600 .95rem/1 "Inter", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; text-decoration: none !important; transition: color .2s ease, border-color .2s ease; }
+:root .lp-call:hover, :root .lp-call:focus-visible { color: var(--mx-red) !important; border-color: var(--mx-red) !important; }

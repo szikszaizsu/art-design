@@ -4,13 +4,14 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // beúszás görgetéskor
-  const blocks = document.querySelectorAll('main > .hv-block:not(.hv-hero)');
+  const blocks = document.querySelectorAll('main > section:not(:first-child)');
   if ('IntersectionObserver' in window && blocks.length) {
     document.documentElement.classList.add('mx-reveal');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('mx-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     blocks.forEach((b) => {
+      b.classList.add('mx-r');
       // ami betöltéskor már látszik (vagy horgonyról ugrottunk rá), az azonnal megjelenik
       if (b.getBoundingClientRect().top < innerHeight * 0.9) b.classList.add('mx-in'); else io.observe(b);
     });
