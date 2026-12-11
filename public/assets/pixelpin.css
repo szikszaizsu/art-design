@@ -92,3 +92,6 @@ a.hv-craft:hover span:last-of-type{transform:translate(3px,-3px);background:var(
 :root[data-theme="dark"] a.hv-craft{background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.16);box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12) !important}
 :root[data-theme="dark"] a.hv-craft span:last-of-type{background:#f1f1f2;color:#111}
 @media (max-width:600px){a.hv-craft{gap:18px !important}a.hv-craft img{width:84px !important;height:84px !important}}
+
+/* lábléc: TikTok link a WhatsApp alatt (minden videó ott van) */
+.footer-tt svg{fill:currentColor !important}

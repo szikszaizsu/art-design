@@ -5,6 +5,7 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd = (a, b) => a + Math.random() * (b - a);
+  const SLOW = 0.4;
   const KEEP = 'a, button, input, textarea, select, summary, label';
 
   const PAGE = { dot: 0.5, fixed: true, area: 3200, min: 70, max: 220, spread: 190, reach: 220, red: [3.6, 7.5], grey: [1.6, 3.2], line: 0.2 };
@@ -161,7 +162,8 @@
     function frame(t) {
       raf = 0;
       if (!onScreen || document.hidden) return;
-      const dt = last ? Math.min((t - last) / 16.7, 3) : 1;
+      // SLOW: az egész háló mozgásának tempója (1 = eredeti, kisebb = lassabb)
+      const dt = (last ? Math.min((t - last) / 16.7, 3) : 1) * SLOW;
       last = t;
       draw(dt);
       raf = requestAnimationFrame(frame);
