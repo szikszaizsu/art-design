@@ -297,4 +297,8 @@ window.portfolioRomanian = {
   'Data video': 'Video cu date',
   'Evolvo · 10+ years': 'Evolvo · 10+ ani',
   'Short social video': 'Video scurt pentru social media',
+  'NANO BANANA 3 + KLING IS A WILD COMBO.': 'NANO BANANA 3 + KLING E UN COMBO NEBUN.',
+  'This whole gingerbread video was made with AI. No photoshoot, no oven, no camera.': 'Tot acest video cu turtă dulce a fost făcut cu AI. Fără ședință foto, fără cuptor, fără cameră.',
+  'Nano Banana 3 made the stills, Kling 2.5 animated them, my AI assistant did the edit.': 'Nano Banana 3 a creat imaginile, Kling 2.5 le-a animat, iar asistentul meu AI a făcut montajul.',
+  'Still shooting by hand, or already trying it? 🍪': 'Încă fotografiezi manual sau ai încercat deja? 🍪',
 };
