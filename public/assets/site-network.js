@@ -6,6 +6,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const SLOW = 0.4;
+  const LINKS = 3; // legfeljebb ennyi vonal indul egy pontból (kevesebb = szellősebb háló)
   const KEEP = 'a, button, input, textarea, select, summary, label';
 
   const PAGE = { dot: 0.5, fixed: true, area: 3200, min: 70, max: 220, spread: 190, reach: 220, red: [3.6, 7.5], grey: [1.6, 3.2], line: 0.2 };
@@ -114,26 +115,35 @@
         n.vx += (n.hx - n.x) * 0.0035 * dt + rnd(-0.035, 0.035) * dt;
         n.vy += (n.hy - n.y) * 0.0035 * dt + rnd(-0.035, 0.035) * dt;
         const dx = px - n.x, dy = py - n.y, dd = Math.hypot(dx, dy);
-        if (dd < 240 && dd > 1) { const f = (1 - dd / 240) * 0.06 * dt; n.vx += (dx / dd) * f * 12; n.vy += (dy / dd) * f * 12; }
+        if (dd < 240 && dd > 1) { const f = (1 - dd / 240) * 0.06 * dt; n.vx += (dx / dd) * f * 4; n.vy += (dy / dd) * f * 4; }
         n.vx *= 0.99; n.vy *= 0.99;
         n.x += n.vx * dt; n.y += n.vy * dt;
       }
 
       ctx.lineWidth = 0.9;
+      // every point links only to its LINKS nearest neighbours, so dense spots never turn into a tangle
+      const drawn = new Set();
       for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d > opt.reach) continue;
+        const a = nodes[i], near = [];
+        for (let j = 0; j < nodes.length; j++) {
+          if (j === i) continue;
+          const d = Math.hypot(a.x - nodes[j].x, a.y - nodes[j].y);
+          if (d <= opt.reach) near.push([d, j]);
+        }
+        near.sort((p, q) => p[0] - q[0]);
+        for (let k = 0; k < Math.min(LINKS, near.length); k++) {
+          const [d, j] = near[k], key = i < j ? i * 4096 + j : j * 4096 + i;
+          if (drawn.has(key)) continue;
+          drawn.add(key);
+          const b = nodes[j];
           const s = (1 - d / opt.reach) * (a.red || b.red ? opt.line * 1.6 : opt.line);
           ctx.strokeStyle = 'rgba(' + rgb + ',' + s.toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       if (ptr) {
-        for (const n of nodes) {
-          const d = Math.hypot(px - n.x, py - n.y);
-          if (d > 190) continue;
+        const close = nodes.map(n => [Math.hypot(px - n.x, py - n.y), n]).filter(e => e[0] <= 190).sort((p, q) => p[0] - q[0]).slice(0, 6);
+        for (const [d, n] of close) {
           ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - d / 190) * opt.line * 3).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(n.x, n.y); ctx.stroke();
         }
