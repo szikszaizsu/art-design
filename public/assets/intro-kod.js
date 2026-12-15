@@ -11,7 +11,7 @@ const init = (root) => {
   // sötét témában az esti képsor (data-src-night), világosban a nappali
   const night = () => document.documentElement.dataset.theme === 'dark' && root.dataset.srcNight;
   let base = night() ? root.dataset.srcNight : root.dataset.src;
-  const src = (i) => base.replace('{n}', String(i + 1).padStart(3, '0'));
+  const src = (i) => (base + '').replace('{n}', String(i + 1).padStart(3, '0'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frames = new Array(N);
   let shown = -1, want = 0, raf = 0;
