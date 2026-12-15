@@ -1,0 +1,84 @@
+/* Beléptető kapu a főoldal előtt: nappal/éjjel kapcsoló a pamaccsal. Csak #kapu alatt hat. */
+html.kapu-on,html.kapu-on body{overflow:hidden!important}
+#kapu{
+  --ease:cubic-bezier(.65,0,.25,1);--dur:1.1s;--ink:#efe9f7;--muted:#b9b2cf;
+  position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(28px,5vw,48px);padding:32px 16px 40px;overflow:hidden;
+  font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#12142b;text-align:center;
+  transition:color var(--dur) var(--ease),opacity .9s ease,transform .9s ease,filter .9s ease;
+}
+#kapu *{box-sizing:border-box}
+#kapu.is-day{--ink:#3b2f45;--muted:#7a6a80}
+#kapu.is-out{opacity:0;transform:scale(1.06);filter:blur(6px);pointer-events:none}
+#kapu .kp-sky{position:absolute;inset:0;z-index:0;transition:opacity var(--dur) var(--ease)}
+#kapu .kp-night{background:radial-gradient(120% 90% at 80% 10%,#3a2f5c 0%,#1c1d3d 45%,#0b0c1d 100%)}
+#kapu .kp-day{opacity:0;background:radial-gradient(120% 90% at 15% 5%,#fff7ea 0%,#f7e3d0 40%,#e9c7b2 70%,#c9c6e2 100%)}
+#kapu.is-day .kp-day{opacity:1}
+#kapu.is-day .kp-night{opacity:0}
+#kapu .kp-stars{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
+#kapu.is-day .kp-stars{opacity:0}
+#kapu .kp-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.2;animation:kp-tw 4s ease-in-out infinite}
+@keyframes kp-tw{50%{opacity:.85}}
+#kapu .kp-head,#kapu .kp-toggle,#kapu .kp-hint{position:relative;z-index:1}
+#kapu .kp-eyebrow{margin:0 0 10px;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color var(--dur) var(--ease)}
+#kapu .kp-title{margin:0;font:500 clamp(40px,7vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ink);letter-spacing:0}
+#kapu .kp-title em{font-style:italic}
+#kapu .kp-hint{margin:0;font-size:16px;line-height:1.4;color:var(--muted);transition:color var(--dur) var(--ease)}
+
+#kapu .kp-toggle{
+  --rim:2.8cqw;display:block;position:relative;width:min(calc(100vw - 32px),760px);aspect-ratio:2.15/1;container-type:inline-size;
+  margin:0;padding:0;border:0;background:none;cursor:pointer;border-radius:999px;-webkit-tap-highlight-color:transparent;
+  box-shadow:none;transform:none;
+}
+#kapu .kp-toggle span{display:block}
+#kapu .kp-toggle:focus-visible{outline:3px solid #b9a6ff;outline-offset:8px}
+#kapu .kp-shell{position:absolute;inset:0;border-radius:999px;padding:var(--rim);
+  background:linear-gradient(170deg,#a9a3c4 0%,#4b4766 38%,#2c2a44 62%,#8f89ad 100%);
+  box-shadow:0 4cqw 9cqw rgba(5,5,20,.55),0 1cqw 2cqw rgba(5,5,20,.35),inset 0 .3cqw .4cqw rgba(255,255,255,.45);
+  transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#kapu.is-day .kp-shell{background:linear-gradient(170deg,#e6dbe9 0%,#a796ad 40%,#8c7a93 62%,#d9cbdc 100%);
+  box-shadow:0 4cqw 9cqw rgba(120,80,90,.28),0 1cqw 2cqw rgba(120,80,90,.18),inset 0 .3cqw .4cqw rgba(255,255,255,.7)}
+#kapu .kp-window{position:relative;width:100%;height:100%;border-radius:999px;overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 1.2cqw 2.4cqw rgba(0,0,0,.45),inset 0 -.4cqw 1cqw rgba(255,255,255,.12)}
+#kapu .kp-window::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 35%)}
+#kapu img{max-width:none;border:0;margin:0}
+#kapu .kp-land{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;
+  transition:opacity var(--dur) var(--ease),transform 2.4s var(--ease)}
+#kapu .kp-land-day{opacity:0;transform:scale(1.06)}
+#kapu.is-day .kp-land-day{opacity:1;transform:scale(1)}
+#kapu.is-day .kp-land-night{opacity:0;transform:scale(1.06)}
+
+#kapu .kp-knob{--d:34.4cqw;--gap:3.27cqw;--travel:53.5cqw;
+  position:absolute;z-index:2;top:var(--gap);left:var(--gap);width:var(--d);height:var(--d);border-radius:50%;
+  transform:translateX(var(--travel)) rotate(0deg);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+  box-shadow:0 0 0 .55cqw rgba(255,255,255,.28),0 0 5cqw 1cqw rgba(255,236,210,.38),0 1.5cqw 3cqw rgba(0,0,0,.35)}
+#kapu.is-day .kp-knob{transform:translateX(0) rotate(-220deg);
+  box-shadow:0 0 0 .55cqw rgba(255,255,255,.55),0 0 7cqw 2cqw rgba(255,214,150,.55),0 1.5cqw 3cqw rgba(160,90,60,.25)}
+#kapu .kp-knob img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;transition:opacity var(--dur) var(--ease)}
+#kapu .kp-moon{filter:sepia(.28) saturate(1.2) brightness(1.04)}
+#kapu .kp-sun{opacity:0}
+#kapu.is-day .kp-sun{opacity:1}
+#kapu.is-day .kp-moon{opacity:0}
+#kapu .kp-knob::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.45),rgba(255,255,255,0) 38%)}
+
+#kapu .kp-fig{position:absolute;z-index:4;bottom:-2.2cqw;left:12cqw;width:26cqw;aspect-ratio:633/700;pointer-events:none;
+  transition:left var(--dur) var(--ease)}
+#kapu.is-day .kp-fig{left:62cqw}
+#kapu .kp-hop{width:100%;height:100%}
+#kapu .kp-hop.go{animation:kp-hop var(--dur) var(--ease)}
+@keyframes kp-hop{0%{transform:none}30%{transform:translateY(-7cqw) rotate(-6deg)}60%{transform:translateY(-2cqw) rotate(4deg)}80%{transform:scale(1.04,.95)}100%{transform:none}}
+#kapu .kp-flip{position:relative;width:100%;height:100%;transition:transform .28s ease .38s}
+#kapu.is-day .kp-flip{transform:scaleX(-1)}
+#kapu .kp-flip img{display:block;width:100%;height:100%;transform-origin:50% 100%;animation:kp-breathe 3.6s ease-in-out infinite;
+  filter:drop-shadow(0 1.4cqw 1.4cqw rgba(0,0,0,.35))}
+@keyframes kp-breathe{50%{transform:scale(1.015,.985)}}
+#kapu .kp-star{position:absolute;left:58.8%;top:1.6%;width:4.6cqw;height:4.6cqw;transform:translate(-50%,-50%);animation:kp-glow 2.6s ease-in-out infinite}
+#kapu .kp-star svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 .8cqw rgba(255,214,120,.95)) drop-shadow(0 0 2.2cqw rgba(255,200,110,.6))}
+@keyframes kp-glow{50%{transform:translate(-50%,-50%) scale(1.14) rotate(10deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  #kapu{--dur:.01s}
+  #kapu .kp-flip img,#kapu .kp-star,#kapu .kp-stars i,#kapu .kp-hop.go{animation:none}
+}
