@@ -30,7 +30,7 @@
         '<span class="kp-shell" aria-hidden="true"><span class="kp-window">' +
           '<img class="kp-land kp-land-night" src="' + B + 'taj-ejjel.webp" alt="">' +
           '<img class="kp-land kp-land-day" src="' + B + 'taj-nappal.webp" alt="">' +
-          '<span class="kp-knob"><img class="kp-moon" src="' + B + 'hold.webp" alt=""><img class="kp-sun" src="' + B + 'nap.webp" alt=""></span>' +
+          '<span class="kp-knob"><span class="kp-orb"><img class="kp-moon" src="' + B + 'hold.webp" alt=""><img class="kp-sun" src="' + B + 'nap.webp" alt=""></span></span>' +
         '</span></span>' +
         '<span class="kp-fig" aria-hidden="true"><span class="kp-hop"><span class="kp-flip">' +
           '<img src="' + B + 'pamacs.webp" alt=""><span class="kp-star">' + star + '</span>' +
@@ -62,13 +62,19 @@
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     k.classList.add('is-day');
     btn.setAttribute('aria-checked', 'true');
-    h.innerHTML = title(T.day);
     hop.classList.add('go');
+    // a cím lágyan cserélődik: elhalványul, majd az új szöveg beúszik
+    h.classList.add('is-swap');
+    setTimeout(function () { h.innerHTML = title(T.day); h.classList.remove('is-swap'); }, reduce ? 0 : 420);
     setTimeout(function () {
+      // kilépés: a nap helyéről táguló fénykörben tűnik elő az oldal
+      var r = k.querySelector('.kp-knob').getBoundingClientRect();
+      k.style.setProperty('--sx', (r.left + r.width / 2) + 'px');
+      k.style.setProperty('--sy', (r.top + r.height / 2) + 'px');
       k.classList.add('is-out');
       document.documentElement.classList.remove('kapu-on');
-      setTimeout(function () { k.remove(); }, reduce ? 0 : 950);
-    }, reduce ? 0 : 1700);
+      setTimeout(function () { k.remove(); }, reduce ? 0 : 1300);
+    }, reduce ? 0 : 2700);
   }
   btn.addEventListener('click', enter);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') enter(); });
