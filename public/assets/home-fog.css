@@ -116,3 +116,106 @@ body.home-fog .outro .intro-stick::after{content:"";position:absolute;inset:0;z-
   background:#F2EFE8 url(/assets/intro/f120.webp) center/cover no-repeat;animation:fog-breathe 24s ease-in-out infinite alternate}
 @keyframes fog-breathe{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.06) translateY(-1.5%)}}
 @media (prefers-reduced-motion:reduce){.hv-fog::before{animation:none}}
+
+/* Hero – modern, letisztult tipográfia (2026-12-16): talp nélküli, szoros cím; a kulcsszó dőlt talpas, piros;
+   a második sor halványabb; felül "új ügyfeleket vállalok" jelvény, alul egy sor a szolgáltatásokkal */
+.hv-fog .hero-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 30px;padding:9px 18px 9px 14px;border-radius:999px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(27,26,24,.1);box-shadow:0 6px 20px rgba(27,26,24,.06);
+  color:#1B1A18;font:500 15px/1 Inter,system-ui,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hv-fog .hero-badge .dot{position:relative;width:8px;height:8px;border-radius:50%;background:#2F9E62}
+.hv-fog .hero-badge .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #2F9E62;opacity:0;animation:badge-ping 2.4s ease-out infinite}
+@keyframes badge-ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+.hv-fog .hv-lead{font-family:Inter,system-ui,sans-serif !important;font-style:normal !important;font-weight:600 !important;
+  font-size:clamp(42px,6.2vw,92px) !important;line-height:1.02 !important;letter-spacing:-.045em !important;max-width:none !important;text-wrap:balance}
+.hv-fog .hv-lead .hv-hl{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.14em;letter-spacing:-.01em;line-height:.9}
+.hv-fog .hv-lead .hv-soft{color:#A39D93}
+.hv-fog .hv-text{margin-top:28px !important;max-width:560px !important;font-size:clamp(17px,1.4vw,19px) !important;line-height:1.6 !important;color:#5E5B55 !important}
+.hv-fog .hv-links{margin-top:36px !important}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;margin:44px 0 0;padding:0;list-style:none;color:#5E5B55;font:500 15px/1.2 Inter,system-ui,sans-serif}
+.hero-meta li{display:inline-flex;align-items:center}
+.hero-meta li+li::before{content:"";width:4px;height:4px;margin:0 16px;border-radius:50%;background:#B8402F}
+@media (max-width:600px){.hero-meta{gap:8px;margin-top:36px}.hero-meta li{padding:9px 14px;border:1px solid rgba(27,26,24,.12);border-radius:999px;background:rgba(255,255,255,.6)}.hero-meta li+li::before{display:none}}
+@media (prefers-reduced-motion:reduce){.hv-fog .hero-badge .dot::after{animation:none}}
+
+/* ===== Modern egységes stílus az egész főoldalon (2026-12-16) =====
+   Címek: vastag, szoros, talp nélküli betű; egy-egy kiemelt szó dőlt talpas, piros. Szakaszcímkék: kis jelvények. */
+body.home-fog .hv h2,body.home-fog .intro-title{font-family:Inter,system-ui,sans-serif !important;font-weight:600 !important;font-style:normal !important;
+  letter-spacing:-.045em !important;line-height:1.02 !important}
+body.home-fog .hv h2{font-size:clamp(40px,5.4vw,76px) !important;text-wrap:balance}
+body.home-fog .hv h2 em,body.home-fog .intro-title em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.14em;
+  letter-spacing:-.01em;line-height:.9;color:#B8402F}
+body.home-fog #services h2 em{color:#E07A62}
+body.home-fog .intro-title{font-size:clamp(44px,6.4vw,92px) !important}
+body.home-fog .intro-eyebrow{display:inline-flex;align-items:center;margin-bottom:26px;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.72);
+  border:1px solid rgba(27,26,24,.1);color:#1B1A18;font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.home-fog .intro-sub{color:#5E5B55;font-size:clamp(17px,1.4vw,19px)}
+
+/* szakaszcímkék jelvényként */
+body.home-fog .hv-block .hv-label,body.home-fog .hv-contact .eyebrow{display:inline-flex !important;align-items:center;gap:10px;margin:0 0 24px !important;
+  padding:8px 16px !important;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6);
+  color:var(--ink) !important;font:500 15px/1 Inter,system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important}
+body.home-fog .hv-block .hv-label::before,body.home-fog .hv-contact .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#B8402F}
+body.home-fog #services .hv-label{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.14) !important;color:#F7F5F0 !important}
+body.home-fog #services .hv-label::before{background:#E07A62}
+body.home-fog #clients .hv-label{display:flex !important;width:max-content;margin:0 auto !important}
+
+/* munkakártyák: talp nélküli címek, nyíl-gomb */
+body.home-fog #work .work-card h3{font-family:Inter,system-ui,sans-serif !important;font-weight:600 !important;letter-spacing:-.035em !important;
+  font-size:clamp(26px,2.4vw,32px) !important;line-height:1.1 !important;margin-top:10px !important}
+body.home-fog #work .work-num{font:500 14px/1 Inter,system-ui,sans-serif !important;letter-spacing:.08em !important;color:#B8402F !important}
+body.home-fog #work .work-desc{margin-top:12px !important}
+body.home-fog #work .work-langs{margin-top:22px !important}
+body.home-fog #work .work-langs a{background:transparent !important;transition:background .25s,color .25s,border-color .25s !important}
+body.home-fog #work .work-card:hover .work-langs a{background:#1B1A18 !important;border-color:#1B1A18 !important;color:#F7F5F0 !important}
+body.home-fog #work .work-card::after{font:600 13px/1 Inter,system-ui,sans-serif !important;color:#1B1A18 !important}
+body.home-fog .hv-craft{font-family:Inter,system-ui,sans-serif !important;font-weight:600 !important;letter-spacing:-.02em}
+body.home-fog .hv-craft span{font-family:inherit !important}
+
+/* szolgáltatások: talp nélküli alcímek, a sorszám marad dőlt piros talpas kiemelés */
+body.home-fog #services .hv-svc h3{font-family:Inter,system-ui,sans-serif !important;font-weight:600 !important;letter-spacing:-.03em !important;font-size:clamp(24px,2vw,28px) !important}
+body.home-fog #services .hv-svc{padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+
+/* kapcsolat */
+body.home-fog .hv-contact .contact-copy .contact-trust{font-family:"Cormorant Garamond",Georgia,serif !important;font-style:italic !important;color:#B8402F !important}
+body.home-fog .hv-contact .contact-form label{font:600 15px/1.3 Inter,system-ui,sans-serif !important;color:var(--ink) !important}
+body.home-fog .outro-cta{font-weight:600}
+
+/* Fejléc: a sáv a teljes szélességben fusson ki (sötét témában se maradjon keskeny doboz) */
+body.home-fog .site-header{background:transparent !important;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0 !important}
+body.home-fog .site-header::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+
+/* A ködös képek (bevezető, hero, búcsú) sötét témában is világosak maradnak, ezért rajtuk a szöveg mindig sötét */
+body.home-fog .intro .intro-title,body.home-fog .hv-fog .hv-lead{color:#1B1A18 !important}
+body.home-fog .intro .intro-sub,body.home-fog .hv-fog .hv-text,body.home-fog .hero-meta{color:#45423D !important}
+body.home-fog .intro .intro-eyebrow,body.home-fog .hv-fog .hero-badge{color:#1B1A18 !important;background:rgba(255,255,255,.78) !important}
+body.home-fog .hv-fog .hv-links a.hv-muted{color:#1B1A18 !important;border-color:rgba(27,26,24,.22) !important}
+body.home-fog .hv-fog .hv-links a:first-child:not(.hv-muted){background:#1B1A18 !important;color:#F7F5F0 !important;border-color:#1B1A18 !important}
+:root[data-theme="dark"] body.home-fog .hero-meta li{background:rgba(255,255,255,.6)}
+
+/* ===== Sötét téma: esti köd (assets/intro-night) – hűvös éjkék papír, világos szöveg ===== */
+:root[data-theme="dark"] body.home-fog{--paper:#0F1118;--paper-2:#151823;--ink:#EEF0F5;--muted:#A3A8B8;--line:rgba(238,240,245,.12)}
+:root[data-theme="dark"] body.home-fog .intro{background:#0F1118}
+:root[data-theme="dark"] body.home-fog .intro canvas{background-image:url(/assets/intro-night/f001.webp);background-color:#1A1D2A}
+:root[data-theme="dark"] body.home-fog .outro canvas{background-image:url(/assets/intro-night/f120.webp)}
+:root[data-theme="dark"] body.home-fog .hv-fog::before{background-image:url(/assets/intro-night/f120.webp);background-color:#1A1D2A}
+:root[data-theme="dark"] body.home-fog .intro:not(.outro) .intro-stick::after,
+:root[data-theme="dark"] body.home-fog .outro .intro-stick::after{background:#0F1118}
+:root[data-theme="dark"] .hv-fog::after{background:linear-gradient(#0F1118 0,rgba(15,17,24,0) 220px,rgba(15,17,24,0) calc(100% - 220px),#0F1118 100%)}
+:root[data-theme="dark"] .intro-copy::before{background:radial-gradient(closest-side,rgba(15,17,24,.7),rgba(15,17,24,0)) !important}
+:root[data-theme="dark"] .hv-fog .hv-hero-copy::before{background:radial-gradient(closest-side,rgba(15,17,24,.72) 40%,rgba(15,17,24,0)) !important}
+:root[data-theme="dark"] body.home-fog .intro .intro-title,:root[data-theme="dark"] body.home-fog .hv-fog .hv-lead{color:#F3F4F8 !important}
+:root[data-theme="dark"] body.home-fog .hv-fog .hv-lead .hv-soft{color:#8F95AA !important}
+:root[data-theme="dark"] body.home-fog .intro-title em,:root[data-theme="dark"] body.home-fog .hv-fog .hv-lead .hv-hl{color:#F08A70 !important}
+:root[data-theme="dark"] body.home-fog .intro .intro-sub,:root[data-theme="dark"] body.home-fog .hv-fog .hv-text,:root[data-theme="dark"] body.home-fog .hero-meta{color:#C6CAD6 !important}
+:root[data-theme="dark"] body.home-fog .intro .intro-eyebrow,:root[data-theme="dark"] body.home-fog .hv-fog .hero-badge{color:#EEF0F5 !important;background:rgba(15,17,24,.55) !important;border-color:rgba(238,240,245,.16) !important}
+:root[data-theme="dark"] body.home-fog .hero-meta li{background:transparent}
+:root[data-theme="dark"] body.home-fog .hero-meta li+li::before{background:#F08A70}
+:root[data-theme="dark"] body.home-fog .hv-fog .hv-links a:first-child:not(.hv-muted){background:#EEF0F5 !important;color:#0F1118 !important;border-color:#EEF0F5 !important}
+:root[data-theme="dark"] body.home-fog .hv-fog .hv-links a.hv-muted{color:#EEF0F5 !important;border-color:rgba(238,240,245,.3) !important;background:rgba(15,17,24,.4) !important}
+:root[data-theme="dark"] .intro-ctrl button{background:rgba(15,17,24,.6);color:#EEF0F5;border-color:rgba(238,240,245,.18)}
+:root[data-theme="dark"] .intro-ctrl>span{color:#C6CAD6}
+:root[data-theme="dark"] .outro-cta{background:#EEF0F5;color:#0F1118}
+@media (max-width:600px){:root[data-theme="dark"] body.home-fog .hero-meta li{border-color:rgba(238,240,245,.18);background:rgba(15,17,24,.45)}}

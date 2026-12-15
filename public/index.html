@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png?v=px-2">
   <link rel="stylesheet" href="styles.css?v=px-6"><link rel="stylesheet" href="/assets/pixelpin.css?v=18"><link rel="stylesheet" href="/assets/modern.css?v=5"><script src="/assets/modern.js?v=2" defer></script>
   <script src="script.js?v=theme-1" defer></script><script src="assets/varazs.js?v=1" defer></script>
-<script src="/romanian.js?v=web-24" defer></script><script src="/language.js?v=web-24" defer></script><script src="/visits.js?v=own-visits-1" defer></script><script src="/footer-scene.js?v=scene-2" defer></script><script src="/forest-tile.js?v=tile-3" defer></script><script src="/oldal-pontok.js?v=dots-2" defer></script><script src="/hero-intro.js?v=intro-2" defer></script>
+<script src="/romanian.js?v=web-24" defer></script><script src="/language.js?v=web-24" defer></script><script src="/visits.js?v=own-visits-1" defer></script><script src="/footer-scene.js?v=scene-2" defer></script><script src="/forest-tile.js?v=tile-3" defer></script><script src="/oldal-pontok.js?v=dots-2" defer></script><script src="/hero-intro.js?v=intro-3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pixelpins — Art &amp; Design">
   <meta property="og:locale" content="hu_HU">
@@ -135,7 +135,7 @@
   .hv-more-row .hv-more{justify-content:flex-start}
 }
 </style>
-<link rel="stylesheet" href="/assets/home-fog.css?v=5">
+<link rel="stylesheet" href="/assets/home-fog.css?v=10">
 </head>
 <body class="dots-page home-fog">
   <div class="page-dots" data-page-dots aria-hidden="true"><canvas></canvas></div>
@@ -151,7 +151,7 @@
   </header>
 
   <main id="top" class="hv">
-    <section class="intro" data-intro data-frames="120" data-src="assets/intro/f{n}.webp" aria-label="Bevezető">
+    <section class="intro" data-intro data-frames="120" data-src="assets/intro/f{n}.webp" data-src-night="assets/intro-night/f{n}.webp" aria-label="Bevezető">
       <div class="intro-stick">
         <canvas aria-hidden="true"></canvas>
         <div class="intro-copy">
@@ -165,18 +165,18 @@
 
     <section class="hv-hero hv-hero-solo hv-fog hv-shell" data-fog="/assets/intro/f120.webp">
       <div class="hv-hero-copy">
-        <p class="hv-label">Weboldalak · Hirdetések · AI-videók</p>
+        <p class="hero-badge"><span class="dot" aria-hidden="true"></span>Új ügyfeleket vállalok</p>
         <h1 class="visually-hidden">Pixelpins</h1>
-        <p class="hv-lead">Design, ami ügyfelet hoz, nem csak jól néz ki.</p>
-        <p class="hv-text">Weboldalak, hirdetések és AI-videók cégeknek, bármilyen iparágból. Most egy amerikai bőrápoló márkának és két marosvásárhelyi szoftvercégnek dolgozom.</p>
+        <p class="hv-lead" data-break="4">Design, ami ügyfelet hoz, nem csak jól néz ki.</p>
+        <p class="hv-text">Weboldalak, hirdetések és AI-videók cégeknek, bármilyen iparágból.</p>
         <div class="hv-links"><a href="#contact">Kérj ajánlatot <span aria-hidden="true">↗</span></a><a class="hv-muted" href="#work">Munkáim</a></div>
-        <p class="hv-proof">Magyarul, angolul és románul dolgozom</p>
+        <ul class="hero-meta"><li>Weboldalak</li><li>Hirdetések</li><li>AI-videók</li><li>Magyarul, angolul, románul</li></ul>
       </div>
     </section>
 
     <section class="hv-block hv-shell" id="work">
       <p class="hv-label">Válogatott munkák</p>
-      <h2>Amit készítettem</h2>
+      <h2>Amit <em>készítettem</em></h2>
       <div class="work-cards">
 <article class="work-card" style="--c:#111111;--n:#111111;--go-bg:#111111;--go-fg:#fff">
 <a class="work-shot" href="landing-pagek/" tabindex="-1" aria-hidden="true"><img src="landing-pagek/img/utazas-cover.webp" alt="" width="1200" height="675" loading="lazy"></a><div class="work-body"><p class="work-num">Sablon</p><h3>Landing pagek</h3><p class="work-desc">Mobilra tervezett oldalak, amelyek egy dologra figyelnek: hogy a látogató ajánlatot kérjen vagy vásároljon. Figma-fájl és kész HTML.</p><div class="work-langs"><a href="landing-pagek/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
@@ -205,7 +205,7 @@
 
     <section class="hv-block hv-shell hv-band" id="services">
       <p class="hv-label">Amit kínálok</p>
-      <h2>Miben segíthetek?</h2>
+      <h2>Miben <em>segíthetek</em>?</h2>
       <div class="hv-svcs">
         <article class="hv-svc"><span class="service-number"><svg class="hv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><b>01</b></span><h3>Weboldal és landing page</h3><p>Mobilra tervezett oldal, ami röviden elmondja, mit adsz, és a látogatót az ajánlatkérésig vezeti.</p></article>
         <article class="hv-svc"><span class="service-number"><svg class="hv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><b>02</b></span><h3>Hirdetések</h3><p>Meta-hirdetések képpel és szöveggel, több változatban, hogy kiderüljön, melyik hoz vásárlót.</p></article>
@@ -217,7 +217,7 @@
     <section class="hv-block hv-shell hv-contact" id="contact">
       <div class="contact-copy reveal">
           <p class="eyebrow">Elérhetőség</p>
-          <h2>Mondd el, mit szeretnél elérni.</h2>
+          <h2>Mondd el, mit szeretnél <em>elérni</em>.</h2>
           <p>Szikszai Zsu vagyok, szabadúszó tervező és tartalomkészítő. Mindent elkészítek, ami online elvégezhető: oldalt, hirdetést, videót. Írd meg, hol tart most a vállalkozásod, és megmondom, mivel kezdeném.</p>
           <p class="contact-trust">Bizalommal keress.</p>
           <a class="hv-wa" href="https://wa.me/40743068652" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5Zm0 17.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A7.6 7.6 0 1 1 12 19.7Zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.2 6.2 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.5 1.8 1 2.4.2.3 1.800 2.900 4.500 3.900 2.100.800 2.500.700 3 .600.500-.100 1.500-.600 1.700-1.200.2-.600.200-1.100.1-1.200-.1-.1-.2-.2-.5-.3Z"/></svg><span>Írj WhatsApp-on</span></a>
@@ -233,7 +233,7 @@
         </form>
     </section>
 
-    <section class="intro outro" data-intro data-reverse data-frames="120" data-src="assets/intro/f{n}.webp" aria-label="Búcsú">
+    <section class="intro outro" data-intro data-reverse data-frames="120" data-src="assets/intro/f{n}.webp" data-src-night="assets/intro-night/f{n}.webp" aria-label="Búcsú">
       <div class="intro-stick">
         <canvas aria-hidden="true"></canvas>
         <div class="intro-copy">
@@ -273,6 +273,6 @@
     <div class="footer-bottom section-shell"><p>&copy; 2026 Szikszai Zsu. Minden jog fenntartva.</p><a href="adatvedelem/">Adatvédelem</a><a href="">Vissza a f&#337;oldalra &uarr;</a></div>
   </footer>
 <a class="wa-float" href="https://wa.me/40743068652" target="_blank" rel="noopener" aria-label="Írj WhatsApp-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5Zm0 17.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A7.6 7.6 0 1 1 12 19.7Zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.2 6.2 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.5 1.8 1 2.4.2.3 1.8 2.9 4.5 3.9 2.1.8 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a>
-<script src="/assets/intro-kod.js?v=2" defer></script>
+<script src="/assets/intro-kod.js?v=3" defer></script>
 </body>
 </html>

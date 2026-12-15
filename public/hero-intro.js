@@ -14,7 +14,9 @@
     const text = source.textContent.trim();
     const words = text.split(/\s+/);
     lead.setAttribute('aria-label', text);
-    lead.innerHTML = words.map((w, i) => `<span class="hv-w${KEY.test(w) ? ' hv-hl' : ''}" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
+    // data-break="N": az N. szó (0-tól) új sorba kerül, és halványabb (két soros, modern cím)
+    const br = lead.dataset.break ? +lead.dataset.break : -1;
+    lead.innerHTML = words.map((w, i) => (i === br ? '<br>' : '') + `<span class="hv-w${KEY.test(w) ? ' hv-hl' : ''}${br >= 0 && i >= br ? ' hv-soft' : ''}" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
   };
   build();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) hero.classList.add('hv-intro');

@@ -8,9 +8,12 @@ const init = (root) => {
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const N = +root.dataset.frames || 120;
-  const src = (i) => root.dataset.src.replace('{n}', String(i + 1).padStart(3, '0'));
+  // sötét témában az esti képsor (data-src-night), világosban a nappali
+  const night = () => document.documentElement.dataset.theme === 'dark' && root.dataset.srcNight;
+  let base = night() ? root.dataset.srcNight : root.dataset.src;
+  const src = (i) => base.replace('{n}', String(i + 1).padStart(3, '0'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const frames = new Array(N);
+  let frames = new Array(N);
   let shown = -1, want = 0, raf = 0;
 
   // a bevezető a ragadós fejléc alá csúszik, így a teljes képernyőt kitölti
@@ -90,6 +93,14 @@ const init = (root) => {
     playing = requestAnimationFrame(step);
   });
   update();
+  // témaváltáskor a képsort újratölti a másik színben
+  new MutationObserver(() => {
+    const nb = night() ? root.dataset.srcNight : root.dataset.src;
+    if (nb === base) return;
+    base = nb; frames = new Array(N); shown = -1;
+    load(want).then(() => { shown = -1; queue(); });
+    if (!reduce) loadAll();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 };
 document.querySelectorAll('[data-intro]').forEach(init);
 })();
