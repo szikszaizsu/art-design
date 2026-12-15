@@ -82,8 +82,7 @@
 #work .work-body{padding:32px 28px}
 #work .work-card h3{margin-top:14px}
 /* 2026-12-15: a háló csak a heróban, halványan; szekciók vonal helyett váltakozó sávokkal, szorosabb ritmus */
-.site-network--page{opacity:.5;transition:opacity .7s ease}
-body.hv-past-hero .site-network--page{opacity:0}
+.site-network--page{display:none !important}
 .hv-hero-solo{padding:96px 0 104px}
 .hv .hv-block{padding:112px 0;border-top:0}
 .hv-band{position:relative;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
@@ -100,6 +99,54 @@ body.hv-past-hero .site-network--page{opacity:0}
 #services .hv-links{--mx-btn-bg:#F1F1F2;--mx-btn-fg:#111111}
 :root[data-theme="dark"] #clients{--band:#151515}
 :root[data-theme="dark"] #services{--band:#1C1C1E}
+/* 2026-12-15: reflektoros hero – sötét sáv, az egér/ujj körül fénykörben előtűnnek a munkák */
+.hv-spot{--ink:#F1F1F2;--muted:#B4B4B9;--paper:#0B0B0C;--mx-btn-bg:#F1F1F2;--mx-btn-fg:#111111;--mx-line:rgba(241,241,242,.32);
+  --x:50%;--y:50%;--r:230px;position:relative;isolation:isolate;color:var(--ink);
+  box-shadow:0 0 0 100vmax #0B0B0C;clip-path:inset(0 -100vmax);background:#0B0B0C;
+  min-height:min(86vh,820px);display:grid !important;align-content:center;padding:96px 0 120px !important;cursor:default}
+.hv-spot .hv-hero-copy{z-index:3}
+.hv-spot .hv-hero-copy::before{background:radial-gradient(closest-side,rgba(11,11,12,.88) 45%,transparent) !important;inset:-70px -120px !important}
+.hv-spot .hv-label,.hv-spot .hv-proof{color:#B4B4B9 !important}
+.spot-layer{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;z-index:1}
+.spot-grid{position:absolute;left:50%;top:50%;width:max(150vw,1500px);display:grid;grid-template-columns:repeat(5,1fr);gap:22px;
+  transform:translate(-50%,-50%) rotate(-7deg);animation:spot-drift 46s ease-in-out infinite alternate}
+.spot-grid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+@keyframes spot-drift{from{transform:translate(-52%,-50%) rotate(-7deg)}to{transform:translate(-48%,-52%) rotate(-7deg)}}
+.spot-dim{opacity:.09;filter:grayscale(1)}
+.spot-lit{-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 45%,transparent 100%);
+          mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 45%,transparent 100%)}
+.spot-glow{z-index:2;
+  background:radial-gradient(circle calc(var(--r) * 1.25) at var(--x) var(--y),rgba(224,101,101,.16),transparent 70%)}
+.spot-hint{position:absolute;left:0;right:0;bottom:36px;z-index:3;margin:0;text-align:center;color:#B4B4B9;font-size:15px;letter-spacing:.04em;transition:opacity .6s}
+.hv-spot.spot-used .spot-hint{opacity:0}
+.spot-hint span{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(11,11,12,.78)}.spot-hint .t{display:none}
+@media (hover:none){.spot-hint .m{display:none}.spot-hint .t{display:inline}}
+@media (max-width:700px){.hv-spot{--r:150px;min-height:0;padding:72px 0 104px !important}.spot-grid{width:260vw;gap:14px}.spot-grid img{border-radius:10px}}
+@media (prefers-reduced-motion:reduce){.spot-grid{animation:none}}
+#work .work-shot{aspect-ratio:16/10}
+#work .work-shot img{object-position:var(--op,top)}
+#work .work-card::after{top:14px !important;right:14px !important;z-index:2;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#111 !important;opacity:1 !important}
+/* 2026-12-15: görgetős bevezető – repülés a ködös erdélyi fenyves fölött, a görgetés tekeri */
+.intro{position:relative;height:320vh;background:#F7F5F0;color:#1B1A18;margin-top:-1px}
+.intro-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:#EDEBE5 url(assets/intro/f001.webp) center/cover no-repeat}
+.intro-copy{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px;
+  opacity:calc(1 - var(--p,0) * 5);transform:translateY(calc(var(--p,0) * -120px));pointer-events:none}
+.intro-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,120vw);height:420px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(247,245,240,.82),rgba(247,245,240,0));z-index:-1}
+.intro-eyebrow{margin:0 0 18px;font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#5E5B55}
+.intro-title{margin:0;font:400 clamp(44px,7vw,88px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:#1B1A18}
+.intro-title em{font-style:italic}
+.intro-sub{margin:18px 0 0;max-width:30em;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#45423D}
+.intro-stick::after{content:"";position:absolute;inset:0;background:#F7F5F0;opacity:calc((var(--p,0) - .86) * 7);pointer-events:none}
+.intro-ctrl{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;z-index:2;
+  opacity:calc(1 - var(--p,0) * 3)}
+.intro-ctrl button,.intro-ctrl>span{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(27,26,24,.16);
+  background:rgba(247,245,240,.78);color:#1B1A18;font:500 15px/1 Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.intro-ctrl>span{cursor:default;border-color:transparent;background:transparent}
+.intro-ctrl button:hover{background:#1B1A18;color:#F7F5F0;border-color:#1B1A18}
+.intro.intro-static{height:100vh;height:100svh}
+.intro.intro-static .intro-ctrl{display:none}
 .hv-more-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:48px}
 .hv-more-row .hv-more{margin-top:0}
 .hv-more-row .hv-craft{margin-top:0}
@@ -127,8 +174,22 @@ body.hv-past-hero .site-network--page{opacity:0}
   </header>
 
   <main id="top" class="hv">
-    <section class="hv-hero hv-hero-solo hv-shell">
-      
+    <section class="intro" data-intro data-frames="120" data-src="assets/intro/f{n}.webp" aria-label="Bevezető">
+      <div class="intro-stick">
+        <canvas aria-hidden="true"></canvas>
+        <div class="intro-copy">
+          <p class="intro-eyebrow">Szikszai Zsu · Pixelpins</p>
+          <h2 class="intro-title">Lépj be a <em>ködből</em>.</h2>
+          <p class="intro-sub">Görgess lefelé, és nézd meg, mit építek.</p>
+        </div>
+        <div class="intro-ctrl"><button type="button" data-intro-play><span aria-hidden="true">▷</span> Lejátszás</button><button type="button" data-intro-skip><span aria-hidden="true">⤓</span> Átugrás</button><span aria-hidden="true">↓ Görgess</span></div>
+      </div>
+    </section>
+
+    <section class="hv-hero hv-hero-solo hv-spot hv-shell">
+      <div class="spot-layer" aria-hidden="true"><div class="spot-grid spot-dim"><img src="assets/hero-spot/m01.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m02.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m03.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m04.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m05.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m06.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m07.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m08.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m09.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m10.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m11.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m12.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m13.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m14.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m15.webp" alt="" width="560" height="350" decoding="async"></div></div>
+      <div class="spot-layer spot-lit" aria-hidden="true"><div class="spot-grid"><img src="assets/hero-spot/m01.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m02.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m03.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m04.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m05.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m06.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m07.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m08.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m09.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m10.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m11.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m12.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m13.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m14.webp" alt="" width="560" height="350" decoding="async"><img src="assets/hero-spot/m15.webp" alt="" width="560" height="350" decoding="async"></div></div>
+      <div class="spot-layer spot-glow" aria-hidden="true"></div>
       <div class="hv-hero-copy">
         <p class="hv-label">Weboldalak · Sablonok · Arculat</p>
         <h1 class="visually-hidden">Pixelpins</h1>
@@ -137,6 +198,7 @@ body.hv-past-hero .site-network--page{opacity:0}
         <div class="hv-links"><a href="#contact">Kérj ajánlatot <span aria-hidden="true">↗</span></a><a class="hv-muted" href="landing-pagek/">Kész sablonok</a></div>
         <p class="hv-proof">6 kész demó: fogászat, építőipar, előadóművész</p>
       </div>
+      <p class="spot-hint"><span class="m">Mozgasd az egeret a sötétben: alatta a munkáim</span><span class="t">Húzd az ujjad a sötétben: alatta a munkáim</span></p>
     </section>
 
     <section class="hv-block hv-shell" id="work">
@@ -144,16 +206,16 @@ body.hv-past-hero .site-network--page{opacity:0}
       <h2>Amit építettem</h2>
       <div class="work-cards">
 <article class="work-card" style="--c:#111111;--n:#111111;--go-bg:#111111;--go-fg:#fff">
-<div class="work-body"><p class="work-num">Sablon</p><h3>Landing pagek</h3><p class="work-desc">Mobil-első, konverzióra tervezett oldal fogászatoknak és szépségszalonoknak. Figma fájl + kész HTML és CSS.</p><div class="work-langs"><a href="landing-pagek/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
+<a class="work-shot" href="landing-pagek/" tabindex="-1" aria-hidden="true"><img src="landing-pagek/img/utazas-cover.webp" alt="" width="1200" height="675" loading="lazy"></a><div class="work-body"><p class="work-num">Sablon</p><h3>Landing pagek</h3><p class="work-desc">Mobil-első, konverzióra tervezett oldal fogászatoknak és szépségszalonoknak. Figma fájl + kész HTML és CSS.</p><div class="work-langs"><a href="landing-pagek/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
 </article>
 <article class="work-card" style="--c:#2f6b5c;--n:#2f6b5c;--go-bg:#A9C2B9;--go-fg:#17231F">
-<div class="work-body"><p class="work-num">Weboldal</p><h3>Weboldalak</h3><p class="work-desc">Kész weboldalak fogászatoknak, építőipari cégnek és előadóművésznek.</p><div class="work-langs"><a href="weboldalak/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
+<a class="work-shot" href="weboldalak/" tabindex="-1" aria-hidden="true"><img src="weboldalak/img/demo-6.webp" alt="" width="1200" height="750" loading="lazy"></a><div class="work-body"><p class="work-num">Weboldal</p><h3>Weboldalak</h3><p class="work-desc">Kész weboldalak fogászatoknak, építőipari cégnek és előadóművésznek.</p><div class="work-langs"><a href="weboldalak/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
 </article>
 <article class="work-card" style="--c:#8f1f1f;--n:#8f1f1f;--go-bg:#8F1F1F;--go-fg:#fff">
-<div class="work-body"><p class="work-num">Arculat</p><h3>Vizuális identitások</h3><p class="work-desc">Logók és arculatok fogászatoknak és helyi cégeknek.</p><div class="work-langs"><a href="art-work/grafika-arculat/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
+<a class="work-shot" href="art-work/grafika-arculat/" tabindex="-1" aria-hidden="true" style="--op:center"><img src="art-work/grafika-arculat/img/tihna-logo.webp" alt="" width="1200" height="750" loading="lazy"></a><div class="work-body"><p class="work-num">Arculat</p><h3>Vizuális identitások</h3><p class="work-desc">Logók és arculatok fogászatoknak és helyi cégeknek.</p><div class="work-langs"><a href="art-work/grafika-arculat/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
 </article>
 <article class="work-card" style="--c:#111111;--n:#111111;--go-bg:#111111;--go-fg:#fff">
-<div class="work-body"><p class="work-num">Videó</p><h3>Videók</h3><p class="work-desc">Rövid termék-, reklám- és AI-videók cégeknek.</p><div class="work-langs"><a href="videok/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
+<a class="work-shot" href="videok/" tabindex="-1" aria-hidden="true" style="--op:center 65%"><img src="videok/v/mezeskalacs.jpg" alt="" width="720" height="720" loading="lazy"></a><div class="work-body"><p class="work-num">Videó</p><h3>Videók</h3><p class="work-desc">Rövid termék-, reklám- és AI-videók cégeknek.</p><div class="work-langs"><a href="videok/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
 </article>
       </div>
       <div class="hv-more-row"><div class="hv-links hv-more"><a href="weboldalak/">Minden munka <span aria-hidden="true">↗</span></a></div>
@@ -224,8 +286,30 @@ body.hv-past-hero .site-network--page{opacity:0}
   </footer>
 <a class="wa-float" href="https://wa.me/40743068652" target="_blank" rel="noopener" aria-label="Írj WhatsApp-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5Zm0 17.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A7.6 7.6 0 1 1 12 19.7Zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.2 6.2 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.5 1.8 1 2.4.2.3 1.8 2.9 4.5 3.9 2.1.8 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a>
 <script>
-// a háttérháló a hero után elhalványul
-(function(){var h=document.querySelector('.hv-hero');if(!h)return;var t=0;function f(){t=0;document.body.classList.toggle('hv-past-hero',scrollY>h.offsetHeight*.55)}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});f()})();
+// Reflektor a heróban: a fénykör követi az egeret/ujjat (lágyan), magától vándorol, ha senki nem mozgatja.
+(function(){
+  var h=document.querySelector('.hv-spot');if(!h)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lit=h.querySelector('.spot-lit');
+  var x=0,y=0,tx=0,ty=0,last=-1e9,on=true,raf=0,t0=performance.now();
+  function set(px,py){h.style.setProperty('--x',px.toFixed(1)+'px');h.style.setProperty('--y',py.toFixed(1)+'px')}
+  function move(e){var L=lit.getBoundingClientRect();tx=e.clientX-L.left;ty=e.clientY-L.top;last=performance.now();h.classList.add('spot-used')}
+  h.addEventListener('pointermove',move,{passive:true});
+  h.addEventListener('pointerdown',move,{passive:true});
+  function wander(now){var L=lit.getBoundingClientRect(),H=h.getBoundingClientRect(),k=(now-t0)/1000;
+    tx=(H.left-L.left)+H.width*(.5+.36*Math.sin(k*.42));ty=H.height*(.5+.3*Math.sin(k*.67+1.2))}
+  function tick(now){
+    raf=0;if(!on)return;
+    if(now-last>2600)wander(now);
+    x+=(tx-x)*.09;y+=(ty-y)*.09;set(x,y);
+    raf=requestAnimationFrame(tick);
+  }
+  wander(t0);x=tx;y=ty;set(x,y);
+  if(reduce)return;
+  new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick)}).observe(h);
+  raf=requestAnimationFrame(tick);
+})();
 </script>
+<script src="/assets/intro-kod.js?v=1" defer></script>
 </body>
 </html>
