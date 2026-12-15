@@ -1,9 +1,10 @@
 // Görgetős bevezető a főoldal tetején: a ködös erdélyi fenyves fölötti repülést a görgetés "tekeri" (képkocka-sorozat vásznon).
 // Az elején cím és alcím, a végén a kép fehér ködbe olvad, és onnan folytatódik az oldal.
 // Gombok: Lejátszás (magától végiggörget) és Átugrás (a bevezető utánra ugrik). Csökkentett mozgásnál csak az első kép látszik.
+// data-reverse: ugyanez visszafelé (az oldal alján a ködből vissza a felhők fölé).
 (() => {
-  const root = document.querySelector('[data-intro]');
-  if (!root) return;
+const init = (root) => {
+  const rev = 'reverse' in root.dataset;
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const N = +root.dataset.frames || 120;
@@ -15,7 +16,7 @@
   // a bevezető a ragadós fejléc alá csúszik, így a teljes képernyőt kitölti
   const head = document.querySelector('.site-header');
   const fit = () => {
-    if (head) root.style.marginTop = -head.offsetHeight + 'px';
+    if (head && !rev) root.style.marginTop = -head.offsetHeight + 'px';
     const dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
@@ -53,21 +54,25 @@
   const update = () => {
     const p = progress();
     root.style.setProperty('--p', p.toFixed(4));
-    want = Math.round(p * (N - 1));
+    want = Math.round((rev ? 1 - p : p) * (N - 1));
     queue();
   };
 
   addEventListener('resize', fit);
   fit();
-  load(0).then(() => { fit(); update(); });
+  const first = rev ? N - 1 : 0;
+  load(first).then(() => { fit(); update(); });
   if (reduce) { root.classList.add('intro-static'); return; }
   addEventListener('scroll', update, { passive: true });
   // a többi képkocka: előbb minden 8., aztán sűrítve, hogy gyorsan legyen durva előnézet az egész úthoz
-  (async () => {
+  const loadAll = async () => {
     const order = [];
     for (const step of [8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
     for (let k = 0; k < order.length; k += 6) await Promise.all(order.slice(k, k + 6).map((i) => frames[i] ? null : load(i)));
-  })();
+  };
+  // a lap alján lévő változat csak akkor tölt, ha közel ér hozzá a látogató
+  if (rev) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); loadAll(); } }, { rootMargin: '1500px 0px' }); io.observe(root); }
+  else loadAll();
 
   const end = () => root.offsetTop + root.offsetHeight - innerHeight * 0.999;
   root.querySelector('[data-intro-skip]')?.addEventListener('click', () => scrollTo({ top: root.offsetTop + root.offsetHeight, behavior: 'smooth' }));
@@ -85,4 +90,6 @@
     playing = requestAnimationFrame(step);
   });
   update();
+};
+document.querySelectorAll('[data-intro]').forEach(init);
 })();

@@ -1,0 +1,112 @@
+/* Főoldal – "köd" arculat (2026-12-15): krémfehér, nyugodt, prémium. Csak a body.home-fog oldalon hat.
+   Sorrend: görgetős bevezető → ködös hero (a köd az egérrel oszlatható) → munkák → partnerek → szolgáltatások (sötét sáv) → kapcsolat. */
+body.home-fog{
+  --paper:#F7F5F0;--paper-2:#EFECE5;--ink:#1B1A18;--muted:#5E5B55;--line:rgba(27,26,24,.12);
+  --accent:#B8402F;--mx-red:#B8402F;--mx-btn-bg:#1B1A18;--mx-btn-fg:#F7F5F0;--mx-line:rgba(27,26,24,.22);
+  background:var(--paper) !important;color:var(--ink)}
+:root[data-theme="dark"] body.home-fog{--paper:#121110;--paper-2:#1A1917;--ink:#EDE9E1;--muted:#A8A39A;--line:rgba(237,233,225,.12);
+  --mx-btn-bg:#EDE9E1;--mx-btn-fg:#121110;--mx-line:rgba(237,233,225,.28)}
+body.home-fog .site-header{background:color-mix(in srgb,var(--paper) 82%,transparent) !important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.home-fog .hv-label{color:var(--muted) !important;font-size:14px !important;letter-spacing:.18em !important}
+body.home-fog .hv h2{font-size:clamp(46px,6.2vw,84px) !important;line-height:1 !important;letter-spacing:-.015em !important;color:var(--ink)}
+
+/* bevezető vége: a köd marad (nincs elsötétülés), és pontosan a hero ködébe ér */
+body.home-fog .intro{height:240vh;background:var(--paper)}
+body.home-fog .intro-stick::after{content:none}
+
+/* ===== ködös hero ===== */
+.hv-fog{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid !important;align-content:center;justify-items:center;text-align:center;
+  padding:120px 0 140px !important;margin-top:-1px;background:transparent}
+.fog-layer{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;z-index:0}
+.fog-grid{position:absolute;left:50%;top:50%;width:max(150vw,1500px);display:grid;grid-template-columns:repeat(5,1fr);gap:22px;
+  transform:translate(-50%,-50%) rotate(-7deg);animation:fog-drift 46s ease-in-out infinite alternate}
+.fog-grid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+@keyframes fog-drift{from{transform:translate(-52%,-50%) rotate(-7deg)}to{transform:translate(-48%,-52%) rotate(-7deg)}}
+.fog-canvas{position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);z-index:1;display:block;pointer-events:none}
+.hv-fog .hv-hero-copy{position:relative;z-index:2;max-width:820px}
+.hv-fog .hv-hero-copy::before{inset:-90px -140px !important;background:radial-gradient(closest-side,rgba(247,245,240,.9) 40%,rgba(247,245,240,0)) !important}
+.hv-fog .hv-lead{color:#1B1A18 !important;font-size:clamp(48px,6.6vw,92px) !important;line-height:.98 !important;max-width:12.5em !important}
+.hv-fog .hv-lead .hv-hl{color:var(--accent) !important}
+.hv-fog .hv-label,.hv-fog .hv-proof{color:#5E5B55 !important}
+.hv-fog .hv-text{color:#45423D !important;font-size:clamp(17px,1.5vw,20px) !important;max-width:34em}
+.hv-fog .hv-links a:first-child{--mx-btn-bg:#1B1A18;--mx-btn-fg:#F7F5F0}
+.hv-fog .hv-links a.hv-muted{background:rgba(247,245,240,.7) !important;color:#1B1A18 !important}
+.fog-hint{position:absolute;left:0;right:0;bottom:40px;z-index:2;margin:0;text-align:center;transition:opacity .6s}
+.fog-hint span{display:inline-block;padding:10px 18px;border-radius:999px;background:rgba(247,245,240,.82);color:#45423D;font-size:15px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hv-fog.fog-used .fog-hint{opacity:0}
+.fog-hint .t{display:none}
+@media (hover:none){.fog-hint .m{display:none}.fog-hint .t{display:inline-block}}
+
+/* ===== munkák ===== */
+body.home-fog #work{padding:128px 0 112px !important}
+body.home-fog #work .work-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:28px !important;margin-top:56px}
+body.home-fog #work .work-card{background:#fff !important;border:0 !important;border-radius:26px !important;box-shadow:0 1px 0 var(--line),0 24px 60px rgba(27,26,24,.07) !important;
+  overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+body.home-fog #work .work-card:hover{transform:translateY(-6px);box-shadow:0 1px 0 var(--line),0 34px 80px rgba(27,26,24,.12) !important}
+body.home-fog #work .work-shot{aspect-ratio:16/9 !important;margin:12px 12px 0;border-radius:18px;overflow:hidden}
+body.home-fog #work .work-body{padding:26px 30px 32px !important}
+body.home-fog #work .work-num{color:var(--muted) !important;font-size:14px !important}
+body.home-fog #work .work-card h3{font-size:clamp(32px,3vw,40px) !important;font-weight:500 !important;margin-top:8px !important}
+body.home-fog #work .work-desc{font-size:17px !important;color:var(--muted) !important;line-height:1.55}
+body.home-fog #work .work-langs a{border-color:var(--line) !important;height:48px !important;font-size:15px !important}
+body.home-fog #work .work-card::after{top:24px !important;right:24px !important}
+body.home-fog .hv-craft{background:#fff !important;box-shadow:0 1px 0 var(--line),0 18px 44px rgba(27,26,24,.07) !important}
+:root[data-theme="dark"] body.home-fog #work .work-card,:root[data-theme="dark"] body.home-fog .hv-craft{background:#1E1D1B !important}
+
+/* ===== partnerek ===== */
+body.home-fog #clients{--band:var(--paper-2)}
+
+/* ===== szolgáltatások: meleg fekete sáv ===== */
+body.home-fog #services{--band:#1B1A18;padding:128px 0 !important}
+:root[data-theme="dark"] body.home-fog #services{--band:#0A0A09}
+body.home-fog #services .hv-label{color:#A8A39A !important}
+body.home-fog #services h2,body.home-fog #services h3{color:#F7F5F0 !important}
+body.home-fog #services .hv-svcs{gap:56px !important;margin-top:64px !important}
+body.home-fog #services .service-number{display:block !important;margin-bottom:20px}
+body.home-fog #services .service-number .hv-ico{display:none}
+body.home-fog #services .service-number b{font:italic 400 64px/1 "Cormorant Garamond",Georgia,serif !important;color:#E07A62 !important;letter-spacing:0}
+body.home-fog #services .hv-svc h3{font-size:clamp(30px,2.6vw,36px) !important;font-weight:500 !important}
+body.home-fog #services .hv-svc p{color:#C9C4BA !important;font-size:17px !important;line-height:1.6}
+body.home-fog #services .hv-links{--mx-btn-bg:#F7F5F0;--mx-btn-fg:#1B1A18}
+
+/* ===== kapcsolat ===== */
+body.home-fog #contact{padding:128px 0 !important}
+body.home-fog .hv-contact .contact-form{background:#fff !important;border-radius:26px !important;padding:40px !important;box-shadow:0 1px 0 var(--line),0 24px 60px rgba(27,26,24,.07) !important}
+:root[data-theme="dark"] body.home-fog .hv-contact .contact-form{background:#1E1D1B !important}
+body.home-fog .hv-contact .contact-form input,body.home-fog .hv-contact .contact-form textarea{background:var(--paper) !important;border:1px solid var(--line) !important;border-radius:14px !important;padding:14px 16px !important;font-size:17px !important}
+body.home-fog .hv-contact .contact-copy > p:not(.eyebrow){font-size:18px;line-height:1.6}
+body.home-fog .portfolio-footer{background:var(--paper-2) !important}
+
+@media (max-width:900px){
+  body.home-fog #work,body.home-fog #services,body.home-fog #contact{padding:80px 0 !important}
+  body.home-fog #work .work-cards{grid-template-columns:1fr !important}
+  .hv-fog{padding:96px 0 120px !important}
+  .fog-grid{width:260vw;gap:14px}.fog-grid img{border-radius:10px}
+  body.home-fog .hv-contact .contact-form{padding:26px !important}
+}
+@media (prefers-reduced-motion:reduce){.fog-grid{animation:none}}
+
+/* Játszótér: széles kártya a munkák alján (asztalon kép balra, szöveg jobbra) */
+@media (min-width:901px){
+  body.home-fog #work .work-card-wide{grid-column:1/-1;display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+  body.home-fog #work .work-card-wide .work-shot{margin:12px !important;aspect-ratio:3/2 !important}
+  body.home-fog #work .work-card-wide .work-body{padding:32px 44px !important}
+}
+
+/* Búcsú az oldal alján: a bevezető repülés visszafelé – a ködből vissza a felhők fölé */
+body.home-fog .outro{height:220vh;margin-top:0}
+body.home-fog .outro canvas{background-image:url(/assets/intro/f120.webp)}
+body.home-fog .outro .intro-copy{opacity:clamp(0,calc((var(--p,0) - .5) * 3),1);transform:translateY(calc((1 - var(--p,0)) * 60px))}
+body.home-fog .outro .intro-copy a{pointer-events:auto}
+.outro-cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:16px 30px;border-radius:999px;background:#1B1A18;color:#F7F5F0;
+  font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;transition:background .25s,transform .25s}
+.outro-cta:hover{background:#B8402F;transform:translateY(-2px)}
+
+/* Varratok eltüntetése: a bevezető vége, a ködös hero teteje-alja és a búcsú eleje mind papírszínbe olvad, így nincs éles vágás */
+body.home-fog .intro:not(.outro) .intro-stick::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#F7F5F0;
+  opacity:clamp(0,calc((var(--p,0) - .84) * 6.5),1)}
+body.home-fog .outro .intro-stick::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#F7F5F0;
+  opacity:clamp(0,calc((.16 - var(--p,0)) * 6.5),1)}
+.hv-fog::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:1;pointer-events:none;
+  background:linear-gradient(#F7F5F0 0,rgba(247,245,240,0) 220px,rgba(247,245,240,0) calc(100% - 220px),#F7F5F0 100%)}
