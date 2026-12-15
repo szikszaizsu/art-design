@@ -110,3 +110,9 @@ body.home-fog .outro .intro-stick::after{content:"";position:absolute;inset:0;z-
   opacity:clamp(0,calc((.16 - var(--p,0)) * 6.5),1)}
 .hv-fog::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:1;pointer-events:none;
   background:linear-gradient(#F7F5F0 0,rgba(247,245,240,0) 220px,rgba(247,245,240,0) calc(100% - 220px),#F7F5F0 100%)}
+
+/* Hero: csak a szöveg a ködben – nincs alóla előtűnő kép, a köd lassan úszik */
+.hv-fog::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;
+  background:#F2EFE8 url(/assets/intro/f120.webp) center/cover no-repeat;animation:fog-breathe 24s ease-in-out infinite alternate}
+@keyframes fog-breathe{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.06) translateY(-1.5%)}}
+@media (prefers-reduced-motion:reduce){.hv-fog::before{animation:none}}
