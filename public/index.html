@@ -81,6 +81,36 @@
 /* főoldali munkakártyák: kép nélkül, egyszerű szöveges kártya */
 #work .work-body{padding:32px 28px}
 #work .work-card h3{margin-top:14px}
+/* 2026-12-15: a háló csak a heróban, halványan; szekciók vonal helyett váltakozó sávokkal, szorosabb ritmus */
+.site-network--page{opacity:.5;transition:opacity .7s ease}
+body.hv-past-hero .site-network--page{opacity:0}
+.hv-hero-solo{padding:96px 0 104px}
+.hv .hv-block{padding:112px 0;border-top:0}
+.hv-band{position:relative;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
+#clients{--band:#E6E6E8;padding:56px 0 60px}
+#clients .hv-label{text-align:center;margin-bottom:0}
+#clients .hv-logos{padding:28px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#services{--band:#111111;color:#F1F1F2}
+#services .hv-label{color:#A9A9AE}
+#services h2,#services h3{color:#F1F1F2}
+#services .hv-svc p{color:#B4B4B9}
+#services .hv-svc .service-number,#services .hv-ico{color:#E06565;stroke:#E06565}
+#services .hv-svcs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}
+#services .hv-links{margin-top:56px}
+#services .hv-links{--mx-btn-bg:#F1F1F2;--mx-btn-fg:#111111}
+:root[data-theme="dark"] #clients{--band:#151515}
+:root[data-theme="dark"] #services{--band:#1C1C1E}
+.hv-more-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:48px}
+.hv-more-row .hv-more{margin-top:0}
+.hv-more-row .hv-craft{margin-top:0}
+@media (max-width:900px){
+  .hv-hero-solo{padding:64px 0 72px}
+  .hv .hv-block{padding:72px 0}
+  #clients{padding:44px 0 48px}
+  #services .hv-svcs{grid-template-columns:1fr;gap:36px;margin-top:40px}
+  .hv-more-row{flex-direction:column;align-items:stretch}
+  .hv-more-row .hv-more{justify-content:flex-start}
+}
 </style>
 <script src="/assets/site-network.js?v=15" defer></script>
 </head>
@@ -127,16 +157,16 @@
 <div class="work-body"><p class="work-num">Videó</p><h3>Videók</h3><p class="work-desc">Rövid termék-, reklám- és AI-videók cégeknek.</p><div class="work-langs"><a href="videok/" style="width:auto;padding:0 22px;border-radius:999px">Megnézem</a></div></div>
 </article>
       </div>
-      <div class="hv-links hv-more"><a href="weboldalak/">Minden munka <span aria-hidden="true">↗</span></a></div>
-      <a class="hv-craft" href="hagyomanyos-munkak/"><img src="assets/bead-weaving.webp" width="64" height="64" alt="" loading="lazy"><span>Kézműves munkák</span><span aria-hidden="true">↗</span></a>
+      <div class="hv-more-row"><div class="hv-links hv-more"><a href="weboldalak/">Minden munka <span aria-hidden="true">↗</span></a></div>
+      <a class="hv-craft" href="hagyomanyos-munkak/"><img src="assets/bead-weaving.webp" width="64" height="64" alt="" loading="lazy"><span>Kézműves munkák</span><span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <section class="hv-block hv-shell hv-clients" id="clients">
+    <section class="hv-block hv-shell hv-clients hv-band" id="clients">
       <p class="hv-label">Partnerek</p>
       <div class="hv-logos"><a class="hv-logo" style="--lh:44px" href="https://droot.ro" target="_blank" rel="noopener" aria-label="dROOT weboldala"><img class="lt" src="assets/clients/droot-light.webp" alt="dROOT" loading="lazy"><img class="dk" src="assets/clients/droot-dark.webp" alt="" aria-hidden="true" loading="lazy"></a><a class="hv-logo" style="--lh:46px" href="https://evolvo.ro" target="_blank" rel="noopener" aria-label="Evolvo weboldala"><img class="lt" src="assets/clients/evolvo-light.webp" alt="Evolvo" loading="lazy"><img class="dk" src="assets/clients/evolvo-dark.webp" alt="" aria-hidden="true" loading="lazy"></a><a class="hv-logo" style="--lh:44px" href="https://www.lifecellskin.com/front/" target="_blank" rel="noopener" aria-label="LifeCell weboldala"><img class="lt" src="assets/clients/lifecell-light.webp" alt="LifeCell" loading="lazy"><img class="dk" src="assets/clients/lifecell-dark.webp" alt="" aria-hidden="true" loading="lazy"></a></div>
     </section>
 
-    <section class="hv-block hv-shell" id="services">
+    <section class="hv-block hv-shell hv-band" id="services">
       <p class="hv-label">Amit kínálok</p>
       <h2>Miben segíthetek?</h2>
       <div class="hv-svcs">
@@ -194,5 +224,9 @@
     <div class="footer-bottom section-shell"><p>&copy; 2026 Szikszai Zsu. Minden jog fenntartva.</p><a href="adatvedelem/">Adatvédelem</a><a href="">Vissza a f&#337;oldalra &uarr;</a></div>
   </footer>
 <a class="wa-float" href="https://wa.me/40743068652" target="_blank" rel="noopener" aria-label="Írj WhatsApp-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5Zm0 17.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A7.6 7.6 0 1 1 12 19.7Zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.2 6.2 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.5 1.8 1 2.4.2.3 1.8 2.9 4.5 3.9 2.1.8 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+<script>
+// a háttérháló a hero után elhalványul
+(function(){var h=document.querySelector('.hv-hero');if(!h)return;var t=0;function f(){t=0;document.body.classList.toggle('hv-past-hero',scrollY>h.offsetHeight*.55)}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});f()})();
+</script>
 </body>
 </html>
