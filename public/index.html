@@ -138,7 +138,7 @@
 .intro-title{margin:0;font:400 clamp(44px,7vw,88px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:#1B1A18}
 .intro-title em{font-style:italic}
 .intro-sub{margin:18px 0 0;max-width:30em;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#45423D}
-.intro-stick::after{content:"";position:absolute;inset:0;background:#F7F5F0;opacity:calc((var(--p,0) - .86) * 7);pointer-events:none}
+.intro canvas{z-index:0}.intro-copy{z-index:1}.intro-ctrl{z-index:2}.intro-stick::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;--k:clamp(0,calc((var(--p,0) - .78) * 5),1);background:linear-gradient(rgba(11,11,12,clamp(0,calc((var(--p,0) - .9) * 12),1)),rgba(11,11,12,clamp(0,calc((var(--p,0) - .9) * 12),1))),radial-gradient(circle at 50% 45%,rgba(11,11,12,0) calc((1 - var(--k)) * 80%),#0B0B0C calc((1 - var(--k)) * 80% + 38%))}.intro{background:#0B0B0C}
 .intro-ctrl{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;z-index:2;
   opacity:calc(1 - var(--p,0) * 3)}
 .intro-ctrl button,.intro-ctrl>span{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(27,26,24,.16);
