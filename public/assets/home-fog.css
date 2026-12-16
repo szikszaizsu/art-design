@@ -219,3 +219,13 @@ body.home-fog .hv-fog .hv-links a:first-child:not(.hv-muted){background:#1B1A18 
 :root[data-theme="dark"] .intro-ctrl>span{color:#C9C7C2}
 :root[data-theme="dark"] .outro-cta{background:#F2F1EE;color:#0B0B0C}
 @media (max-width:600px){:root[data-theme="dark"] body.home-fog .hero-meta li{border-color:rgba(242,241,238,.18);background:rgba(11,11,12,.45)}}
+
+/* Telefon: semmi ne lógjon ki oldalra, a köd gombjai ne ütközzenek, nincs apró betű */
+body.home-fog main>section{overflow-x:clip}
+@media (max-width:600px){
+  body.home-fog .intro-ctrl{bottom:calc(112px + env(safe-area-inset-bottom));padding:0 16px}
+  body.home-fog .intro-ctrl>span{display:none}
+  body.home-fog .intro-ctrl button{font-size:16px}
+  body.home-fog .form-note,body.home-fog .portfolio-footer .footer-bottom,body.home-fog .portfolio-footer .footer-bottom *{font-size:14px}
+  body.home-fog .portfolio-footer .footer-column h2{font-size:14px}
+}
