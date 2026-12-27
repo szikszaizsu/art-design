@@ -91,13 +91,13 @@
 <script>
 /* Tervek: ide kerül fel a kiválasztott logó (kép: tervek/ mappa). */
 const TERVEK = [
-  { kep: "tervek/m2.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a fekete gyűrűn, a szoknyán körbefutó öltésvonal." },
-  { kep: "tervek/x3.webp", cim: "X3 · Keresztszemes koszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
-  { kep: "tervek/y1.webp", cim: "Y1 · Hímzett ív fent és lent", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
-  { kep: "tervek/e1.webp", cim: "E1 · Hímzett mező", leiras: "Piros-fekete keresztszemes rombuszok az 50 fölött és alatt, az 50 tiszta fehér alapon." },
-  { kep: "tervek/e3-v3.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
+  { kep: "tervek/m2-sz.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a fekete gyűrűn, a szoknyán körbefutó öltésvonal." },
+  { kep: "tervek/x3-sz.webp", cim: "X3 · Keresztszemes koszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
+  { kep: "tervek/y1-sz.webp", cim: "Y1 · Hímzett ív fent és lent", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
+  { kep: "tervek/e1-sz.webp", cim: "E1 · Hímzett mező", leiras: "Piros-fekete keresztszemes rombuszok az 50 fölött és alatt, az 50 tiszta fehér alapon." },
+  { kep: "tervek/e3-sz.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
   { kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
-  { kep: "tervek/c3b.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
+  { kep: "tervek/c3b-sz.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
 if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
