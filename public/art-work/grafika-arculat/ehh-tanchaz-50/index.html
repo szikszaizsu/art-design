@@ -163,7 +163,7 @@ const TERVEK = [
   { lap: "e3", kep: "tervek/e3-sz.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
   { lap: "g", kep: "tervek/g2-kerek.webp", cim: "G2 · Ecsetvonásos 5, kerek", leiras: "Lendületes, ecsetvonásos piros 5 és forgó széki szoknya, fent és lent keresztszemes ív." },
   { lap: "c3b", kep: "tervek/c3b-sz.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
-  { lap: "g", kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
+  { lap: "g5", kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
 if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><div><b>${t.cim}</b><span>${t.leiras}</span></div>${t.lap?`<a class="ehh-arrow" href="${t.lap}/" aria-label="${t.cim}: bemutató és leírás">→</a>`:""}</figcaption>`;grid.appendChild(f);}}
