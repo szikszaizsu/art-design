@@ -11,6 +11,10 @@
 /trendfigyelo/*
   X-Robots-Tag: noindex, nofollow, noimageindex, noarchive
 
+# EHH logopalyazat: privat munkaoldal, nem indexelheto.
+/art-work/grafika-arculat/ehh-tanchaz-50/*
+  X-Robots-Tag: noindex, nofollow, noimageindex, noarchive
+
 # Android app letoltes
 /app/*.apk
   Content-Type: application/vnd.android.package-archive

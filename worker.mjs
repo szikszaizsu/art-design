@@ -693,7 +693,8 @@ export default {
     if (reqUrl.hostname === 'art-design.szikszaizsu.workers.dev') return Response.redirect('https://szikszaizsu.com' + reqUrl.pathname + reqUrl.search, 301);
     const url = new URL(request.url);
     // /demo-site-7/: jelszavas (HTTP Basic, ugyanaz a TERVEZO_JELSZO mint a /tervezo/ és /payouts/ oldalon)
-    if (url.pathname === '/demo-site-7' || url.pathname.startsWith('/demo-site-7/')) {
+    // /art-work/grafika-arculat/ehh-tanchaz-50/: EHH logópályázat munkaoldal, ugyanazzal a jelszóval
+    if (url.pathname === '/demo-site-7' || url.pathname.startsWith('/demo-site-7/') || url.pathname.startsWith('/art-work/grafika-arculat/ehh-tanchaz-50')) {
       if (!(await isBasicAuthed(request, env))) {
         return new Response('Jelszó szükséges.', {
           status: 401,
