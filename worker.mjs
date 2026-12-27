@@ -511,8 +511,8 @@ async function sha256(text) {
 // A HTML a private/ mappában van, nem a public/ mappában, így jelszó nélkül nem érhető el.
 const PAYOUTS_HEADERS = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
-async function isBasicAuthed(request, env) {
-  if (!env.TERVEZO_JELSZO) return false;
+async function isBasicAuthed(request, env, secret = env.TERVEZO_JELSZO) {
+  if (!secret) return false;
   const match = (request.headers.get('Authorization') || '').match(/^Basic\s+(.+)$/i);
   if (!match) return false;
   let password;
@@ -522,7 +522,7 @@ async function isBasicAuthed(request, env) {
   } catch {
     return false;
   }
-  const [a, b] = await Promise.all([sha256(password), sha256(env.TERVEZO_JELSZO)]);
+  const [a, b] = await Promise.all([sha256(password), sha256(secret)]);
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
   return diff === 0;
@@ -693,12 +693,13 @@ export default {
     if (reqUrl.hostname === 'art-design.szikszaizsu.workers.dev') return Response.redirect('https://szikszaizsu.com' + reqUrl.pathname + reqUrl.search, 301);
     const url = new URL(request.url);
     // /demo-site-7/: jelszavas (HTTP Basic, ugyanaz a TERVEZO_JELSZO mint a /tervezo/ és /payouts/ oldalon)
-    // /art-work/grafika-arculat/ehh-tanchaz-50/: EHH logópályázat munkaoldal, ugyanazzal a jelszóval
-    if (url.pathname === '/demo-site-7' || url.pathname.startsWith('/demo-site-7/') || url.pathname.startsWith('/art-work/grafika-arculat/ehh-tanchaz-50')) {
-      if (!(await isBasicAuthed(request, env))) {
+    // /art-work/grafika-arculat/ehh-tanchaz-50/: EHH logópályázat munkaoldal, saját jelszóval (EHH_JELSZO)
+    const isEhh = url.pathname.startsWith('/art-work/grafika-arculat/ehh-tanchaz-50');
+    if (url.pathname === '/demo-site-7' || url.pathname.startsWith('/demo-site-7/') || isEhh) {
+      if (!(await isBasicAuthed(request, env, isEhh ? env.EHH_JELSZO : env.TERVEZO_JELSZO))) {
         return new Response('Jelszó szükséges.', {
           status: 401,
-          headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'WWW-Authenticate': 'Basic realm="demo-7", charset="UTF-8"', 'Content-Type': 'text/plain; charset=utf-8' }
+          headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'WWW-Authenticate': `Basic realm="${isEhh ? 'ehh-50' : 'demo-7'}", charset="UTF-8"`, 'Content-Type': 'text/plain; charset=utf-8' }
         });
       }
       const r = await env.ASSETS.fetch(request);
