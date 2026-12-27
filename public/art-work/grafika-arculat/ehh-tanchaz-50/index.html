@@ -132,7 +132,7 @@ const TERVEK = [
   { kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
-if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
+if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<a href="${t.kep}" target="_blank" rel="noopener" style="display:block;cursor:zoom-in"><img src="${t.kep}" alt="${t.cim}" loading="lazy"></a><figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
 const LAPOK = [
   { kulcs: "g", cim: "Forgatós", alcim: "G2 kerek és G5 fekvő változat, egy űrlapon" },
   { kulcs: "m2", cim: "Körben", alcim: "M2, csillagok a piros gyűrűn" },
