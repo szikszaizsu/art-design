@@ -15,7 +15,7 @@
 .ehh-sec h2{font:600 clamp(2.1rem,4.4vw,3rem)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:0 0 18px;text-align:center}
 .ehh-sec .ehh-lead{color:var(--muted);font-size:1.15rem;line-height:1.6;text-align:center;max-width:620px;margin:0 auto 34px}
 .ehh-grid{display:grid;gap:28px;grid-template-columns:1fr}
-@media(min-width:720px){.ehh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:720px){.ehh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ehh-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}}
 .ehh-card{margin:0;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(17,17,17,.1)}
 .ehh-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
 .ehh-card figcaption{padding:18px 22px 22px}
@@ -93,7 +93,9 @@
 <script>
 /* Tervek: ide kerül fel a kiválasztott logó (kép: tervek/ mappa). */
 const TERVEK = [
-  // { kep: "tervek/c2.png", cim: "C2 · Forgatós", leiras: "Szürke keresztszemes háttér, színes sor az 50 fölött és alatt." },
+  { kep: "tervek/m2.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a fekete gyűrűn, a szoknyán körbefutó öltésvonal." },
+  { kep: "tervek/x3.webp", cim: "X3 · Keresztszemes koszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
+  { kep: "tervek/y1.webp", cim: "Y1 · Hímzett ív fent és lent", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
 if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
