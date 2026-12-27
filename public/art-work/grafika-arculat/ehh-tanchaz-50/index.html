@@ -43,6 +43,16 @@
 .ehh-lapok{display:grid;gap:18px}
 .ehh-lapok a{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(17,17,17,.1)}
 .ehh-lapok img{display:block;width:100%;height:auto;aspect-ratio:1600/1131}
+.ehh-open{all:unset;display:block;position:relative;width:100%;cursor:pointer}
+.ehh-open:focus-visible{outline:3px solid #8f1f1f;outline-offset:-3px}
+.ehh-badge{position:absolute;left:16px;bottom:14px;background:#161616;color:#fff7ec;font:600 1rem/1 Inter,sans-serif;padding:10px 14px;border-radius:999px}
+.ehh-lb{position:fixed;inset:0;z-index:1000;background:rgba(22,22,22,.94);overflow-y:auto;padding:24px 16px 60px}
+.ehh-lb[hidden]{display:none}
+.ehh-lb-in{max-width:1200px;margin:0 auto}
+.ehh-lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:-24px;padding:16px 0;background:rgba(22,22,22,.94);z-index:1}
+.ehh-lb h3{margin:0;color:#fff7ec;font:600 clamp(1.5rem,3vw,2.1rem)/1.15 "Cormorant Garamond",Georgia,serif}
+.ehh-lb-x{border:0;border-radius:999px;background:#fff7ec;color:#161616;font:600 1.05rem Inter,sans-serif;padding:12px 20px;cursor:pointer}
+.ehh-lb img{display:block;width:100%;height:auto;border-radius:12px;margin-top:18px}
 </style>
 </head>
 <body>
@@ -115,6 +125,7 @@
     </section>
   </div>
 </main>
+<div class="ehh-lb" id="ehh-lb" hidden role="dialog" aria-modal="true" aria-labelledby="ehh-lb-cim"><div class="ehh-lb-in"><div class="ehh-lb-top"><h3 id="ehh-lb-cim"></h3><button class="ehh-lb-x" type="button" id="ehh-lb-x">Bezárás ✕</button></div><div id="ehh-lb-kepek"></div></div></div>
 <footer class="portfolio-footer">
   <div class="footer-bottom section-shell"><p>&copy; 2026 Szikszai Zsu. Minden jog fenntartva.</p><a href="/">Vissza a f&#337;oldalra &uarr;</a></div>
 </footer>
@@ -122,17 +133,17 @@
 <script>
 /* Tervek: ide kerül fel a kiválasztott logó (kép: tervek/ mappa). */
 const TERVEK = [
-  { kep: "tervek/m2-csillag.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a piros gyűrűn, a szoknyán körbefutó öltésvonal." },
+  { lap: "m2", kep: "tervek/m2-csillag.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a piros gyűrűn, a szoknyán körbefutó öltésvonal." },
   { kep: "tervek/x3-sz.webp", cim: "X3 · Keresztszemes koszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
   { kep: "tervek/y1-sz.webp", cim: "Y1 · Hímzett ív fent és lent", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
   { kep: "tervek/e1-sz.webp", cim: "E1 · Hímzett mező", leiras: "Piros-fekete keresztszemes rombuszok az 50 fölött és alatt, az 50 tiszta fehér alapon." },
-  { kep: "tervek/e3-sz.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
-  { kep: "tervek/g2-kerek.webp", cim: "G2 · Ecsetvonásos 5, kerek", leiras: "Lendületes, ecsetvonásos piros 5 és forgó széki szoknya, fent és lent keresztszemes ív." },
+  { lap: "e3", kep: "tervek/e3-sz.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
+  { lap: "g", kep: "tervek/g2-kerek.webp", cim: "G2 · Ecsetvonásos 5, kerek", leiras: "Lendületes, ecsetvonásos piros 5 és forgó széki szoknya, fent és lent keresztszemes ív." },
   { kep: "tervek/c3b-sz.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
-  { kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
+  { lap: "g", kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
-if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<a href="${t.kep}" target="_blank" rel="noopener" style="display:block;cursor:zoom-in"><img src="${t.kep}" alt="${t.cim}" loading="lazy"></a><figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
+if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`${t.lap?`<button class="ehh-open" type="button" data-lap="${t.lap}" aria-label="${t.cim}: bemutatólapok megnyitása"><img src="${t.kep}" alt="${t.cim}" loading="lazy"><span class="ehh-badge">Bemutató · 5 lap</span></button>`:`<img src="${t.kep}" alt="${t.cim}" loading="lazy">`}<figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
 const LAPOK = [
   { kulcs: "g", cim: "Forgatós", alcim: "G2 kerek és G5 fekvő változat, egy űrlapon" },
   { kulcs: "m2", cim: "Körben", alcim: "M2, csillagok a piros gyűrűn" },
@@ -140,6 +151,13 @@ const LAPOK = [
 ];
 const lapBox=document.getElementById("ehh-lapok");
 for(const l of LAPOK){const g=document.createElement("div");g.className="ehh-lap-grp";let h=`<h3>${l.cim}</h3><p>${l.alcim}</p><div class="ehh-lapok">`;for(let i=1;i<=5;i++)h+=`<a href="lapok/${l.kulcs}-${i}.webp" target="_blank" rel="noopener"><img src="lapok/${l.kulcs}-${i}.webp" alt="${l.cim}, ${i}. lap" loading="lazy" width="1600" height="1131"></a>`;g.innerHTML=h+"</div>";lapBox.appendChild(g);}
+const lb=document.getElementById("ehh-lb"),lbK=document.getElementById("ehh-lb-kepek");let lbFrom=null;
+function lbOpen(k,from){const l=LAPOK.find(x=>x.kulcs===k);if(!l)return;lbFrom=from;document.getElementById("ehh-lb-cim").textContent=l.cim;let h="";for(let i=1;i<=5;i++)h+=`<img src="lapok/${k}-${i}.webp" alt="${l.cim}, ${i}. lap" width="1600" height="1131">`;lbK.innerHTML=h;lb.hidden=false;lb.scrollTop=0;document.body.style.overflow="hidden";document.getElementById("ehh-lb-x").focus();}
+function lbClose(){lb.hidden=true;document.body.style.overflow="";if(lbFrom)lbFrom.focus();}
+document.getElementById("ehh-lb-x").addEventListener("click",lbClose);
+lb.addEventListener("click",e=>{if(e.target===lb)lbClose();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)lbClose();});
+grid.addEventListener("click",e=>{const b=e.target.closest(".ehh-open");if(b)lbOpen(b.dataset.lap,b);});
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
 </body></html>
