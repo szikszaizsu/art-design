@@ -36,6 +36,12 @@
 :root[data-theme="dark"] .ehh-card,:root[data-theme="dark"] .ehh-text,:root[data-theme="dark"] .ehh-list li{background:#141414;border-color:rgba(255,255,255,.1)}
 :root[data-theme="dark"] .ehh-text h3,:root[data-theme="dark"] .ehh-list a{color:#e88a8a}
 :root[data-theme="dark"] .ehh-empty{border-color:rgba(255,255,255,.2)}
+.ehh-lap-grp{margin-top:44px}
+.ehh-lap-grp h3{font:600 1.6rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:0 0 6px}
+.ehh-lap-grp p{margin:0 0 18px;color:var(--muted);font-size:1.1rem;line-height:1.5}
+.ehh-lapok{display:grid;gap:18px}
+.ehh-lapok a{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(17,17,17,.1)}
+.ehh-lapok img{display:block;width:100%;height:auto;aspect-ratio:1600/1131}
 </style>
 </head>
 <body>
@@ -55,6 +61,12 @@
       <p class="ehh-lead">Ide kerülnek a legjobb változatok, ahogy elkészülnek.</p>
       <div class="ehh-grid" id="ehh-grid"></div>
       <p class="ehh-empty" id="ehh-empty">A tervek hamarosan felkerülnek.</p>
+    </section>
+
+    <section class="ehh-sec" id="lapok">
+      <h2>Bemutatólapok</h2>
+      <p class="ehh-lead">Tervenként 5 lap, ezek mennek fel az űrlapra. Minden terv külön űrlapon. Koppints egy lapra a teljes méretért.</p>
+      <div id="ehh-lapok"></div>
     </section>
 
     <section class="ehh-sec" id="leiras">
@@ -102,6 +114,13 @@ const TERVEK = [
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
 if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
+const LAPOK = [
+  { kulcs: "g", cim: "Forgatós", alcim: "G2 kerek és G5 fekvő változat, egy űrlapon" },
+  { kulcs: "m2", cim: "Körben", alcim: "M2, csillagok a piros gyűrűn" },
+  { kulcs: "e3", cim: "Hímzett koszorú", alcim: "E3, keresztszemes koszorú" },
+];
+const lapBox=document.getElementById("ehh-lapok");
+for(const l of LAPOK){const g=document.createElement("div");g.className="ehh-lap-grp";let h=`<h3>${l.cim}</h3><p>${l.alcim}</p><div class="ehh-lapok">`;for(let i=1;i<=5;i++)h+=`<a href="lapok/${l.kulcs}-${i}.webp" target="_blank" rel="noopener"><img src="lapok/${l.kulcs}-${i}.webp" alt="${l.cim}, ${i}. lap" loading="lazy" width="1600" height="1131"></a>`;g.innerHTML=h+"</div>";lapBox.appendChild(g);}
 document.getElementById("ehh-copy").addEventListener("click",async e=>{const box=document.getElementById("ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);});
 </script>
 </body></html>
