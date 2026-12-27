@@ -94,6 +94,7 @@ const TERVEK = [
   { kep: "tervek/m2.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a fekete gyűrűn, a szoknyán körbefutó öltésvonal." },
   { kep: "tervek/x3.webp", cim: "X3 · Keresztszemes koszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
   { kep: "tervek/y1.webp", cim: "Y1 · Hímzett ív fent és lent", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
+  { kep: "tervek/c3b.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
 if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><b>${t.cim}</b><span>${t.leiras}</span></figcaption>`;grid.appendChild(f);}}
