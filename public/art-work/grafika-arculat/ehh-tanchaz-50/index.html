@@ -49,6 +49,10 @@
 :root[data-theme="dark"] .ehh-arrow{background:#fff7ec;color:#161616}
 .ehh-ver{margin:0 auto 10px;text-align:center;font:600 1.05rem/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f1f1f}
 :root[data-theme="dark"] .ehh-ver{color:#e88a8a}
+.ehh-vlink{display:block;color:inherit;text-decoration:none}
+.ehh-ver-l{margin:0 0 6px;text-align:left}
+.ehh-vlink:hover .ehh-arrow{background:#8f1f1f;transform:translateX(3px)}
+i.ehh-arrow{font-style:normal}
 </style>
 </head>
 <body>
@@ -64,18 +68,12 @@
 
   <div class="ehh-wrap">
     <section class="ehh-sec" id="tervek">
-      <p class="ehh-ver">A verzió</p>
-      <h2>Kerek jelvények</h2>
-      <p class="ehh-lead">Az eddigi tervek: talpas vagy ecsetvonásos 5, forgó széki szoknya, körbefutó felirat.</p>
-      <div class="ehh-grid" id="ehh-grid"></div>
-      <p class="ehh-empty" id="ehh-empty">A tervek hamarosan felkerülnek.</p>
-    </section>
-
-    <section class="ehh-sec" id="tervek-b">
-      <p class="ehh-ver">B verzió</p>
-      <h2>Táncoló pár</h2>
-      <p class="ehh-lead">Új irány, nem jelvény: az 5 a legény, a 0 a lány, együtt táncolnak.</p>
-      <div class="ehh-grid" id="ehh-grid-b"></div>
+      <h2>A tervek</h2>
+      <p class="ehh-lead">Két irány. Kattints egy dobozra, és megjelennek a változatai.</p>
+      <div class="ehh-grid">
+        <figure class="ehh-card"><a class="ehh-vlink" href="a/"><img src="tervek/g2-kerek.webp" alt="A verzió: Kerek jelvények" loading="lazy"><figcaption><div><p class="ehh-ver ehh-ver-l">A verzió</p><b>Kerek jelvények</b><span>8 terv: talpas vagy ecsetvonásos 5, forgó széki szoknya.</span></div><i class="ehh-arrow" aria-hidden="true">→</i></figcaption></a></figure>
+        <figure class="ehh-card"><a class="ehh-vlink" href="b/"><img src="tervek/l1-allo.webp" alt="B verzió: Táncoló pár" loading="lazy"><figcaption><div><p class="ehh-ver ehh-ver-l">B verzió</p><b>Táncoló pár</b><span>Az 5 a legény, a 0 a lány: együtt táncolnak.</span></div><i class="ehh-arrow" aria-hidden="true">→</i></figcaption></a></figure>
+      </div>
     </section>
 
     <section class="ehh-sec" id="leiras">
@@ -165,20 +163,6 @@
 <script src="/script.js?v=theme-1"></script>
 <script>
 /* Tervek: ide kerül fel a kiválasztott logó (kép: tervek/ mappa). */
-const TERVEK = [
-  { ver: "B", kep: "tervek/l1-fekvo.webp", cim: "L1 · Táncoló pár, fekvő", leiras: "Sötétkék, kalapos legény az 5, piros lány a 0, kézen fogva. Mellette talpas felirat." },
-  { ver: "B", kep: "tervek/l1-allo.webp", cim: "L1 · Táncoló pár, álló", leiras: "Ugyanaz a jel, alatta középre zárt felirat." },
-  { lap: "g", kep: "tervek/g2-kerek.webp", cim: "G2 · Ecsetvonásos 5, kerek", leiras: "Lendületes, ecsetvonásos piros 5 és forgó széki szoknya, fent és lent keresztszemes ív." },
-  { lap: "g5", kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
-  { lap: "e3", kep: "tervek/e3-sz.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
-  { lap: "x3", kep: "tervek/x3-sz.webp", cim: "X3 · Keresztszemes koszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
-  { lap: "y1", kep: "tervek/y1-sz.webp", cim: "Y1 · Hímzett ív fent és lent", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
-  { lap: "e1", kep: "tervek/e1-sz.webp", cim: "E1 · Hímzett mező", leiras: "Piros-fekete keresztszemes rombuszok az 50 fölött és alatt, az 50 tiszta fehér alapon." },
-  { lap: "c3b", kep: "tervek/c3b-sz.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
-  { lap: "m2", kep: "tervek/m2-csillag.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a piros gyűrűn, a szoknyán körbefutó öltésvonal." },
-];
-const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
-if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");const G=t.ver==="B"?document.getElementById("ehh-grid-b"):grid;f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><div><b>${t.cim}</b><span>${t.leiras}</span></div>${t.lap?`<a class="ehh-arrow" href="${t.lap}/" aria-label="${t.cim}: bemutató és leírás">→</a>`:""}</figcaption>`;G.appendChild(f);}}
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
 </body></html>
