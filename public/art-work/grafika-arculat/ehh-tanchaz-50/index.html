@@ -47,6 +47,8 @@
 .ehh-arrow{flex:0 0 52px;height:52px;border-radius:50%;background:#161616;color:#fff7ec;display:flex;align-items:center;justify-content:center;font:600 1.6rem/1 Inter,sans-serif;text-decoration:none;transition:background .2s,transform .2s}
 .ehh-arrow:hover{background:#8f1f1f;transform:translateX(3px)}
 :root[data-theme="dark"] .ehh-arrow{background:#fff7ec;color:#161616}
+.ehh-ver{margin:0 auto 10px;text-align:center;font:600 1.05rem/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f1f1f}
+:root[data-theme="dark"] .ehh-ver{color:#e88a8a}
 </style>
 </head>
 <body>
@@ -62,10 +64,18 @@
 
   <div class="ehh-wrap">
     <section class="ehh-sec" id="tervek">
-      <h2>A kiválasztott tervek</h2>
-      <p class="ehh-lead">Ide kerülnek a legjobb változatok, ahogy elkészülnek.</p>
+      <p class="ehh-ver">A verzió</p>
+      <h2>Kerek jelvények</h2>
+      <p class="ehh-lead">Az eddigi tervek: talpas vagy ecsetvonásos 5, forgó széki szoknya, körbefutó felirat.</p>
       <div class="ehh-grid" id="ehh-grid"></div>
       <p class="ehh-empty" id="ehh-empty">A tervek hamarosan felkerülnek.</p>
+    </section>
+
+    <section class="ehh-sec" id="tervek-b">
+      <p class="ehh-ver">B verzió</p>
+      <h2>Táncoló pár</h2>
+      <p class="ehh-lead">Új irány, nem jelvény: az 5 a legény, a 0 a lány, együtt táncolnak.</p>
+      <div class="ehh-grid" id="ehh-grid-b"></div>
     </section>
 
     <section class="ehh-sec" id="leiras">
@@ -156,6 +166,8 @@
 <script>
 /* Tervek: ide kerül fel a kiválasztott logó (kép: tervek/ mappa). */
 const TERVEK = [
+  { ver: "B", kep: "tervek/l1-fekvo.webp", cim: "L1 · Táncoló pár, fekvő", leiras: "Sötétkék, kalapos legény az 5, piros lány a 0, kézen fogva. Mellette talpas felirat." },
+  { ver: "B", kep: "tervek/l1-allo.webp", cim: "L1 · Táncoló pár, álló", leiras: "Ugyanaz a jel, alatta középre zárt felirat." },
   { lap: "g", kep: "tervek/g2-kerek.webp", cim: "G2 · Ecsetvonásos 5, kerek", leiras: "Lendületes, ecsetvonásos piros 5 és forgó széki szoknya, fent és lent keresztszemes ív." },
   { lap: "g5", kep: "tervek/g5-forgo.webp", cim: "G5 · Ecsetvonásos 5, fekvő", leiras: "Lendületes, ecsetvonásos piros 5 és forgó, rakott széki szoknya, mellette a felirat talpas betűvel." },
   { lap: "e3", kep: "tervek/e3-sz.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
@@ -166,7 +178,7 @@ const TERVEK = [
   { lap: "m2", kep: "tervek/m2-csillag.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a piros gyűrűn, a szoknyán körbefutó öltésvonal." },
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
-if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><div><b>${t.cim}</b><span>${t.leiras}</span></div>${t.lap?`<a class="ehh-arrow" href="${t.lap}/" aria-label="${t.cim}: bemutató és leírás">→</a>`:""}</figcaption>`;grid.appendChild(f);}}
+if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");const G=t.ver==="B"?document.getElementById("ehh-grid-b"):grid;f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><div><b>${t.cim}</b><span>${t.leiras}</span></div>${t.lap?`<a class="ehh-arrow" href="${t.lap}/" aria-label="${t.cim}: bemutató és leírás">→</a>`:""}</figcaption>`;G.appendChild(f);}}
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
 </body></html>
