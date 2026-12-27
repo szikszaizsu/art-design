@@ -68,12 +68,6 @@
       <p class="ehh-empty" id="ehh-empty">A tervek hamarosan felkerülnek.</p>
     </section>
 
-    <section class="ehh-sec" id="lapok">
-      <h2>Bemutatólapok</h2>
-      <p class="ehh-lead">Tervenként 5 lap, ezek mennek fel az űrlapra. Minden terv külön űrlapon. Koppints egy lapra a teljes méretért.</p>
-      <div id="ehh-lapok"></div>
-    </section>
-
     <section class="ehh-sec" id="leiras">
       <h2>A pályázati leírás</h2>
       <p class="ehh-lead">Tervenként egy szöveg: ezt kell beírni az adott terv űrlapjára.</p>
@@ -173,17 +167,6 @@ const TERVEK = [
 ];
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
 if(TERVEK.length){empty.hidden=true;for(const t of TERVEK){const f=document.createElement("figure");f.className="ehh-card";f.innerHTML=`<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><div><b>${t.cim}</b><span>${t.leiras}</span></div>${t.lap?`<a class="ehh-arrow" href="${t.lap}/" aria-label="${t.cim}: bemutató és leírás">→</a>`:""}</figcaption>`;grid.appendChild(f);}}
-const LAPOK = [
-  { kulcs: "g", cim: "Forgatós", alcim: "G2 kerek és G5 fekvő változat, egy űrlapon" },
-  { kulcs: "m2", cim: "Körben", alcim: "M2, csillagok a piros gyűrűn" },
-  { kulcs: "e3", cim: "Hímzett koszorú", alcim: "E3, keresztszemes koszorú" },
-  { kulcs: "x3", cim: "Rombuszkoszorú", alcim: "X3, rombuszsor körbe és krém öltéssor" },
-  { kulcs: "y1", cim: "Hímzett ív", alcim: "Y1, keresztszemes ív fent és lent" },
-  { kulcs: "e1", cim: "Hímzett mező", alcim: "E1, rombuszok az 50 fölött és alatt" },
-  { kulcs: "c3b", cim: "Szürke hímzés", alcim: "C3b, szürke háttérminta, színes ív" },
-];
-const lapBox=document.getElementById("ehh-lapok");
-for(const l of LAPOK){const g=document.createElement("div");g.className="ehh-lap-grp";let h=`<h3>${l.cim}</h3><p>${l.alcim}</p><div class="ehh-lapok">`;for(let i=1;i<=5;i++)h+=`<a href="lapok/${l.kulcs}-${i}.webp" target="_blank" rel="noopener"><img src="lapok/${l.kulcs}-${i}.webp" alt="${l.cim}, ${i}. lap" loading="lazy" width="1600" height="1131"></a>`;g.innerHTML=h+"</div>";lapBox.appendChild(g);}
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
 </body></html>
