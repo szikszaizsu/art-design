@@ -25,7 +25,7 @@
     sec.className = "ehh-egyenkent";
     var html = "<h3>Használatban</h3><p>Koppints egy képre, és nagyban megnézheted.</p><div class=\"ehh-lapok\">";
     NEVEK.forEach(function (n, i) {
-      var src = "../hasznalat/" + m[1] + "-" + n[0] + ".webp?v=1";
+      var src = "../hasznalat/" + m[1] + "-" + n[0] + ".webp?v=2";
       html += '<a href="' + src + '"><img src="' + src + '" alt="' + n[1] + '" width="1000" height="1000" loading="lazy"></a>';
     });
     sec.innerHTML = html + "</div>";
