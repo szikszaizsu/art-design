@@ -6,8 +6,31 @@
     ".ehh-nagy.on{opacity:1;pointer-events:auto}" +
     ".ehh-nagy img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .2s}" +
     ".ehh-nagy.on img{transform:scale(1)}" +
-    ".ehh-lapok a{cursor:zoom-in}";
+    ".ehh-lapok a{cursor:zoom-in}" +
+    ".ehh-egyenkent{margin-top:44px}" +
+    ".ehh-egyenkent h3{font:600 1.6rem/1.2 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin:0 0 6px;text-align:center}" +
+    ".ehh-egyenkent p{margin:0 0 18px;color:var(--muted);font-size:1.1rem;line-height:1.5;text-align:center}" +
+    ".ehh-egyenkent .ehh-lapok{grid-template-columns:1fr}" +
+    ".ehh-egyenkent .ehh-lapok img{aspect-ratio:1/1}" +
+    "@media(min-width:620px){.ehh-egyenkent .ehh-lapok{grid-template-columns:repeat(2,minmax(0,1fr))}.ehh-egyenkent .ehh-lapok a:first-child{grid-column:1/-1}}";
   document.head.appendChild(css);
+
+  /* Használatban: az 5. lap jelenetei egyenként is */
+  var JELENETEK = ["m2", "g", "e3", "y1", "x3", "e1", "c3b", "l1", "c4", "k1", "f3", "kx", "ck"];
+  var NEVEK = [["plakat", "Plakát"], ["kituzo", "Kitűző"], ["profilkep", "Profilkép"], ["taska", "Vászontáska"], ["jegy", "Belépőjegy"]];
+  var lap5 = document.querySelector('.ehh-lapok a[href*="-5.webp"]');
+  var m = lap5 && lap5.getAttribute("href").match(/lapok\/([a-z0-9]+)-5\.webp/);
+  if (m && JELENETEK.indexOf(m[1]) > -1) {
+    var sec = document.createElement("div");
+    sec.className = "ehh-egyenkent";
+    var html = "<h3>Használatban, egyenként</h3><p>Koppints egy képre, és nagyban megnézheted.</p><div class=\"ehh-lapok\">";
+    NEVEK.forEach(function (n, i) {
+      var src = "../hasznalat/" + m[1] + "-" + n[0] + ".webp?v=1";
+      html += '<a href="' + src + '"><img src="' + src + '" alt="' + n[1] + '" width="1000" height="1000" loading="lazy"></a>';
+    });
+    sec.innerHTML = html + "</div>";
+    lap5.closest(".ehh-lapok").insertAdjacentElement("afterend", sec);
+  }
 
   var box = document.createElement("div");
   box.className = "ehh-nagy";

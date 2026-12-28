@@ -67,7 +67,7 @@
         <a href="../lapok/ck-1.webp?v=8" target="_blank" rel="noopener"><img src="../lapok/ck-1.webp?v=8" alt="Hímzett körtánc, 1. lap" width="1600" height="1131"></a>
         <a href="../lapok/ck-2.webp?v=8" target="_blank" rel="noopener"><img src="../lapok/ck-2.webp?v=8" alt="Hímzett körtánc, 2. lap" width="1600" height="1131" loading="lazy"></a>
         <a href="../lapok/ck-3.webp?v=8" target="_blank" rel="noopener"><img src="../lapok/ck-3.webp?v=8" alt="Hímzett körtánc, 3. lap" width="1600" height="1131" loading="lazy"></a>
-        <a href="../lapok/ck-4.webp?v=8" target="_blank" rel="noopener"><img src="../lapok/ck-4.webp?v=8" alt="Hímzett körtánc, 4. lap" width="1600" height="1131" loading="lazy"></a>
+        <a href="../lapok/ck-4.webp?v=nk" target="_blank" rel="noopener"><img src="../lapok/ck-4.webp?v=nk" alt="Hímzett körtánc, 4. lap" width="1600" height="1131" loading="lazy"></a>
         <a href="../lapok/ck-5.webp?v=8" target="_blank" rel="noopener"><img src="../lapok/ck-5.webp?v=8" alt="Hímzett körtánc, 5. lap" width="1600" height="1131" loading="lazy"></a>
       </div>
     </section>
@@ -95,5 +95,5 @@
 <script>
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
-<script src="../nagyito.js?v=1"></script>
+<script src="../nagyito.js?v=2"></script>
 </body></html>
