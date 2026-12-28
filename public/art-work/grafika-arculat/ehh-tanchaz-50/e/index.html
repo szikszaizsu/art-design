@@ -96,7 +96,7 @@ const TERVEK = [
   { lap: "c3b", kep: "tervek/c3b-sz.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
   { lap: "m2", kep: "tervek/m2-csillag.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a piros gyűrűn, a szoknyán körbefutó öltésvonal." },
 ];
-const KULD=["g","e3","f3","ck2","dv","e9"];
+const KULD=["g","m2","f3","ck2","dv","e9"];
 const SAJAT=TERVEK.filter(t=>(t.ver||"A")==="E").map(t=>({...t,kep:"../"+t.kep,lap:t.lap?"../"+t.lap:null}));
 const grid=document.getElementById("ehh-grid"), empty=document.getElementById("ehh-empty");
 if(SAJAT.length){empty.hidden=true;for(const t of SAJAT){const f=document.createElement("figure");const G=grid;f.className="ehh-card";f.innerHTML=`${KULD.includes((t.lap||"").replace("../",""))?'<span class="ehh-kuld" title="Beküldjük" aria-label="Beküldjük"></span>':""}<img src="${t.kep}" alt="${t.cim}" loading="lazy"><figcaption><div><b>${t.cim}</b><span>${t.leiras}</span></div>${t.lap?`<a class="ehh-arrow" href="${t.lap}/" aria-label="${t.cim}: bemutató és leírás">→</a>`:""}</figcaption>`;G.appendChild(f);}}
