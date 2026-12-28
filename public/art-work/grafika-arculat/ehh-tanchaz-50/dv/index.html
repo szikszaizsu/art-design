@@ -77,14 +77,14 @@
         <a href="../lapok/dv-2.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/dv-2.webp?v=2" alt="Táncoló pár, egy vonallal, 2. lap" width="1600" height="1131" loading="lazy"></a>
         <a href="../lapok/dv-3.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/dv-3.webp?v=2" alt="Táncoló pár, egy vonallal, 3. lap" width="1600" height="1131" loading="lazy"></a>
         <a href="../lapok/dv-4.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/dv-4.webp?v=2" alt="Táncoló pár, egy vonallal, 4. lap" width="1600" height="1131" loading="lazy"></a>
-        <a href="../lapok/dv-5.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/dv-5.webp?v=2" alt="Táncoló pár, egy vonallal, 5. lap" width="1600" height="1131" loading="lazy"></a>
+        <a href="../lapok/dv-5.webp?v=3" target="_blank" rel="noopener"><img src="../lapok/dv-5.webp?v=3" alt="Táncoló pár, egy vonallal, 5. lap" width="1600" height="1131" loading="lazy"></a>
       </div>
     </section>
     <section class="ehh-sec ehh-letoltes" style="margin-top:56px">
       <h2>Letöltés</h2>
       <p class="ehh-lead">Az 5 bemutatólap egy PDF-ben, nagy felbontásban.</p>
-      <p style="text-align:center;margin:0"><a class="ehh-copy" href="../letoltes/EHH50-DV.pdf?v=3" download style="text-decoration:none;font-size:1.15rem;padding:16px 30px">⬇ Bemutató letöltése (PDF)</a></p>
-      <p style="text-align:center;margin:16px 0 0;font-size:1.05rem"><a href="../letoltes/EHH50-DV.zip?v=5" download style="color:var(--ink);font-weight:600">vagy az 5 lap külön PDF-ben (ZIP)</a></p>
+      <p style="text-align:center;margin:0"><a class="ehh-copy" href="../letoltes/EHH50-DV.pdf?v=4" download style="text-decoration:none;font-size:1.15rem;padding:16px 30px">⬇ Bemutató letöltése (PDF)</a></p>
+      <p style="text-align:center;margin:16px 0 0;font-size:1.05rem"><a href="../letoltes/EHH50-DV.zip?v=6" download style="color:var(--ink);font-weight:600">vagy az 5 lap külön PDF-ben (ZIP)</a></p>
     </section>
     <section class="ehh-sec">
       <h2>Koncepcióleírás</h2>
@@ -118,5 +118,5 @@
 <script>
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
-<script src="../nagyito.js?v=11"></script>
+<script src="../nagyito.js?v=12"></script>
 </body></html>
