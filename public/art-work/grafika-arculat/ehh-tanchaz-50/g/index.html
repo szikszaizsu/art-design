@@ -60,14 +60,23 @@
     <p class="ehh-intro">G2 kerek és G5 fekvő változat, egy űrlapon</p>
   </section>
   <div class="ehh-wrap">
-    <section class="ehh-sec" style="margin-top:48px">
+    <section class="ehh-sec ehh-about" id="a-tervrol" style="margin-top:48px">
+      <h2>A tervről</h2>
+      <blockquote class="ehh-quote">„Mert a lánynak 33 szoknya kell,<br>Szoknya mellé, csuhaj a lábára, tulipános csizma kell.”<cite>széki népdal</cite></blockquote>
+      <div class="ehh-about-grid">
+        <div><h3>Az ötlet</h3><p>Az 50 nullája egy felülről látott, forgó széki szoknya. A logó maga a tánc: a szoknya lendülete mutatja, hogy a mozgalom ötven év után is mozgásban van.</p></div>
+        <div><h3>Szék és a táncház</h3><p>1977 februárjában Kolozsváron széki legényeket hívtak meg az első erdélyi táncházba: tőlük tanulták a városi fiatalok a táncot. Ezért a jel Szék világából építkezik: a piros-fekete a széki viselet színe, a keresztszemes ív a hímzett vászonra utal.</p></div>
+        <div><h3>A forma</h3><p>Az ecsetvonásos 5 kézzel írt lendületet ad, a talpas felirat a hagyományt hozza. A jel kicsiben is felismerhető, és animálva is működik: a szoknya forog.</p></div>
+      </div>
+    </section>
+    <section class="ehh-sec" style="margin-top:64px">
       <h2>Animáció</h2>
-      <p class="ehh-lead">7 másodperces logóanimáció. A zsűrinek ez a nyilvános link megy: szikszaizsu.com/ehh50/forgatos.mp4</p>
+      <p class="ehh-lead">7 másodperces logóanimáció: a szoknya forog. Közvetlen link: szikszaizsu.com/ehh50/forgatos.mp4</p>
       <video src="/ehh50/forgatos.mp4" autoplay muted loop playsinline controls style="display:block;width:100%;border-radius:14px;border:1px solid rgba(17,17,17,.1);background:#fff"></video>
     </section>
     <section class="ehh-sec">
       <h2>Bemutatólapok</h2>
-      <p class="ehh-lead">Ez az 5 lap megy fel az űrlapra. Koppints egy lapra a teljes méretért.</p>
+      <p class="ehh-lead">Koppints egy lapra, és nagyban megnézheted.</p>
       <div class="ehh-lapok">
         <a href="../lapok/g-1.webp?v=lnk" target="_blank" rel="noopener"><img src="../lapok/g-1.webp?v=lnk" alt="Forgatós, 1. lap" width="1600" height="1131"></a>
         <a href="../lapok/g-2.webp?v=lnk" target="_blank" rel="noopener"><img src="../lapok/g-2.webp?v=lnk" alt="Forgatós, 2. lap" width="1600" height="1131" loading="lazy"></a>
@@ -78,12 +87,12 @@
     </section>
     <section class="ehh-sec ehh-letoltes" style="margin-top:56px">
       <h2>Letöltés</h2>
-      <p class="ehh-lead">Az űrlapra feltöltendő 5 fájl egyben: JPG, 3200 × 2262 px, fájlonként jóval 10 MB alatt.</p>
-      <p style="text-align:center;margin:0"><a class="ehh-copy" href="../letoltes/EHH50-G2.zip?v=2" download style="text-decoration:none;font-size:1.15rem;padding:16px 30px">⬇ 5 fájl letöltése (ZIP)</a></p>
+      <p class="ehh-lead">Az 5 bemutatólap egyben, nagy felbontásban (JPG, 3200 × 2262 px).</p>
+      <p style="text-align:center;margin:0"><a class="ehh-copy" href="../letoltes/EHH50-G2.zip?v=2" download style="text-decoration:none;font-size:1.15rem;padding:16px 30px">⬇ Bemutatólapok letöltése (ZIP)</a></p>
     </section>
     <section class="ehh-sec">
-      <h2>A pályázati leírás</h2>
-      <p class="ehh-lead">Ezt kell beírni ennek a tervnek az űrlapjára.</p>
+      <h2>Koncepcióleírás</h2>
+      <p class="ehh-lead">A pályamű címe és rövid koncepcióleírása.</p>
       <div class="ehh-text">
         <h3>A pályamű címe</h3>
         <p>Forgatós</p>
@@ -105,5 +114,5 @@
 <script>
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
-<script src="../nagyito.js?v=7"></script>
+<script src="../nagyito.js?v=8"></script>
 </body></html>
