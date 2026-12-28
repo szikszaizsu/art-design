@@ -23,13 +23,14 @@
   if (m && JELENETEK.indexOf(m[1]) > -1) {
     var sec = document.createElement("div");
     sec.className = "ehh-egyenkent";
-    var html = "<h3>Használatban, egyenként</h3><p>Koppints egy képre, és nagyban megnézheted.</p><div class=\"ehh-lapok\">";
+    var html = "<h3>Használatban</h3><p>Koppints egy képre, és nagyban megnézheted.</p><div class=\"ehh-lapok\">";
     NEVEK.forEach(function (n, i) {
       var src = "../hasznalat/" + m[1] + "-" + n[0] + ".webp?v=1";
       html += '<a href="' + src + '"><img src="' + src + '" alt="' + n[1] + '" width="1000" height="1000" loading="lazy"></a>';
     });
     sec.innerHTML = html + "</div>";
     lap5.closest(".ehh-lapok").insertAdjacentElement("afterend", sec);
+    lap5.remove(); /* az összesítő 5. lap helyett a jelenetek egyenként látszanak */
   }
 
   var box = document.createElement("div");
