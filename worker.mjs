@@ -693,10 +693,12 @@ export default {
     if (reqUrl.hostname === 'art-design.szikszaizsu.workers.dev') return Response.redirect('https://szikszaizsu.com' + reqUrl.pathname + reqUrl.search, 301);
     const url = new URL(request.url);
     // /demo-site-7/: jelszavas (HTTP Basic, ugyanaz a TERVEZO_JELSZO mint a /tervezo/ és /payouts/ oldalon)
-    // /art-work/grafika-arculat/ehh-tanchaz-50/: EHH logópályázat munkaoldal, saját jelszóval (EHH_JELSZO)
+    // /art-work/grafika-arculat/ehh-tanchaz-50/: EHH logópályázat, nyilvános (jelszó nélkül), de nem indexelhető
+    // /ehh50/: rövid, megosztható link az EHH oldalhoz (jelszó nélkül, nem indexelhető)
+    if (url.pathname === '/ehh50' || url.pathname === '/ehh50/') return Response.redirect('https://szikszaizsu.com/art-work/grafika-arculat/ehh-tanchaz-50/', 302);
     const isEhh = url.pathname.startsWith('/art-work/grafika-arculat/ehh-tanchaz-50');
     if (url.pathname === '/demo-site-7' || url.pathname.startsWith('/demo-site-7/') || isEhh) {
-      if (!(await isBasicAuthed(request, env, isEhh ? env.EHH_JELSZO : env.TERVEZO_JELSZO))) {
+      if (!isEhh && !(await isBasicAuthed(request, env, env.TERVEZO_JELSZO))) {
         return new Response('Jelszó szükséges.', {
           status: 401,
           headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'WWW-Authenticate': `Basic realm="${isEhh ? 'ehh-50' : 'demo-7'}", charset="UTF-8"`, 'Content-Type': 'text/plain; charset=utf-8' }
