@@ -64,11 +64,11 @@
       <h2>Bemutatólapok</h2>
       <p class="ehh-lead">Ez az 5 lap megy fel az űrlapra. Koppints egy lapra a teljes méretért.</p>
       <div class="ehh-lapok">
-        <a href="../lapok/ck2-1.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/ck2-1.webp?v=2" alt="Hímzett körtánc, felirat fent, 1. lap" width="1600" height="1131"></a>
-        <a href="../lapok/ck2-2.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/ck2-2.webp?v=2" alt="Hímzett körtánc, felirat fent, 2. lap" width="1600" height="1131" loading="lazy"></a>
-        <a href="../lapok/ck2-3.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/ck2-3.webp?v=2" alt="Hímzett körtánc, felirat fent, 3. lap" width="1600" height="1131" loading="lazy"></a>
-        <a href="../lapok/ck2-4.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/ck2-4.webp?v=2" alt="Hímzett körtánc, felirat fent, 4. lap" width="1600" height="1131" loading="lazy"></a>
-        <a href="../lapok/ck2-5.webp?v=2" target="_blank" rel="noopener"><img src="../lapok/ck2-5.webp?v=2" alt="Hímzett körtánc, felirat fent, 5. lap" width="1600" height="1131" loading="lazy"></a>
+        <a href="../lapok/ck2-1.webp?v=3" target="_blank" rel="noopener"><img src="../lapok/ck2-1.webp?v=3" alt="Hímzett körtánc, felirat fent, 1. lap" width="1600" height="1131"></a>
+        <a href="../lapok/ck2-2.webp?v=3" target="_blank" rel="noopener"><img src="../lapok/ck2-2.webp?v=3" alt="Hímzett körtánc, felirat fent, 2. lap" width="1600" height="1131" loading="lazy"></a>
+        <a href="../lapok/ck2-3.webp?v=3" target="_blank" rel="noopener"><img src="../lapok/ck2-3.webp?v=3" alt="Hímzett körtánc, felirat fent, 3. lap" width="1600" height="1131" loading="lazy"></a>
+        <a href="../lapok/ck2-4.webp?v=3" target="_blank" rel="noopener"><img src="../lapok/ck2-4.webp?v=3" alt="Hímzett körtánc, felirat fent, 4. lap" width="1600" height="1131" loading="lazy"></a>
+        <a href="../lapok/ck2-5.webp?v=3" target="_blank" rel="noopener"><img src="../lapok/ck2-5.webp?v=3" alt="Hímzett körtánc, felirat fent, 5. lap" width="1600" height="1131" loading="lazy"></a>
       </div>
     </section>
     <section class="ehh-sec">
@@ -95,5 +95,5 @@
 <script>
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
-<script src="../nagyito.js?v=5"></script>
+<script src="../nagyito.js?v=6"></script>
 </body></html>
