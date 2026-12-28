@@ -16,7 +16,7 @@
   document.head.appendChild(css);
 
   /* Használatban: az 5. lap jelenetei egyenként is */
-  var JELENETEK = ["m2", "g", "e3", "y1", "x3", "e1", "c3b", "l1", "c4", "k1", "f3", "kx", "ck"];
+  var JELENETEK = ["m2", "g", "e3", "y1", "x3", "e1", "c3b", "l1", "c4", "k1", "f3", "kx", "ck", "ck2"];
   var NEVEK = [["plakat", "Plakát"], ["kituzo", "Kitűző"], ["profilkep", "Profilkép"], ["taska", "Vászontáska"], ["jegy", "Belépőjegy"]];
   var lap5 = document.querySelector('.ehh-lapok a[href*="-5.webp"]');
   var m = lap5 && lap5.getAttribute("href").match(/lapok\/([a-z0-9]+)-5\.webp/);
