@@ -73,7 +73,7 @@
         <a href="../lapok/g5-2.webp?v=nepdal" target="_blank" rel="noopener"><img src="../lapok/g5-2.webp?v=nepdal" alt="Forgatós, fekvő, 2. lap" width="1600" height="1131" loading="lazy"></a>
         <a href="../lapok/g5-3.webp?v=nepdal" target="_blank" rel="noopener"><img src="../lapok/g5-3.webp?v=nepdal" alt="Forgatós, fekvő, 3. lap" width="1600" height="1131" loading="lazy"></a>
         <a href="../lapok/g5-4.webp?v=nepdal" target="_blank" rel="noopener"><img src="../lapok/g5-4.webp?v=nepdal" alt="Forgatós, fekvő, 4. lap" width="1600" height="1131" loading="lazy"></a>
-        <a href="../lapok/g5-5.webp?v=nepdal" target="_blank" rel="noopener"><img src="../lapok/g5-5.webp?v=nepdal" alt="Forgatós, fekvő, 5. lap" width="1600" height="1131" loading="lazy"></a>
+        <a href="../lapok/g5-5.webp?v=nolab" target="_blank" rel="noopener"><img src="../lapok/g5-5.webp?v=nolab" alt="Forgatós, fekvő, 5. lap" width="1600" height="1131" loading="lazy"></a>
       </div>
     </section>
     <section class="ehh-sec">
@@ -100,5 +100,5 @@
 <script>
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
-<script src="../nagyito.js?v=8"></script>
+<script src="../nagyito.js?v=9"></script>
 </body></html>
