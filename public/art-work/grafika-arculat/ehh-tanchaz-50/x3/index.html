@@ -123,5 +123,5 @@
 <script>
 document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
 </script>
-<script src="../nagyito.js?v=15"></script>
+<script src="../nagyito.js?v=16"></script>
 </body></html>

@@ -697,7 +697,7 @@ export default {
     // /ehh50/: rövid, megosztható link az EHH oldalhoz (jelszó nélkül, nem indexelhető)
     if (url.pathname === '/ehh50' || url.pathname === '/ehh50/') return Response.redirect('https://szikszaizsu.com/art-work/grafika-arculat/ehh-tanchaz-50/', 302);
     // /ehh50/<terv>: rövid link egy terv bemutatóoldalára (a beküldött lapok alján ez szerepel)
-    const ehhKey = url.pathname.match(/^\/ehh50\/(m2|g|e3|y1|x3|e1|c3b|c4|k1|f3|kx|ck|ck2|dv|dr|e5|e6)\/?$/);
+    const ehhKey = url.pathname.match(/^\/ehh50\/(m2|g|e3|y1|x3|e1|c3b|c4|k1|f3|kx|ck|ck2|dv|dr|e5|e6|e7|e8)\/?$/);
     if (ehhKey) return Response.redirect(`https://szikszaizsu.com/art-work/grafika-arculat/ehh-tanchaz-50/${ehhKey[1]}/`, 302);
     const isEhh = url.pathname.startsWith('/art-work/grafika-arculat/ehh-tanchaz-50');
     if (url.pathname === '/demo-site-7' || url.pathname.startsWith('/demo-site-7/') || isEhh) {
