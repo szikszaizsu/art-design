@@ -88,13 +88,13 @@ const TERVEK = [
   { ver: "B", lap: "k1", kep: "tervek/l1-kor.webp", cim: "K1 · Táncoló pár, körbefutó felirat", leiras: "A felirat körbefut a pár körül: felül a név, alul vastag betűvel az évszám." },
   { ver: "B", lap: "f3", kep: "tervek/l1-iv-himzett.webp", cim: "F3 · Táncoló pár, hímzett kör", leiras: "A pár alatt piros-kék keresztszemes kör, alatta ívben a felirat, mint egy körtánc." },
   { ver: "B", lap: "c4", kep: "tervek/l1-csillag.webp", cim: "V1 · Táncoló pár, okker, csillagokkal", leiras: "Mélykék legény, okker lány, körbefutó felirat, két oldalt keresztszemes csillag." },
-  { lap: "g", kep: "tervek/g2-kerek.webp", cim: "G2 · Ecsetvonásos 5, kerek", leiras: "Lendületes, ecsetvonásos piros 5 és forgó széki szoknya, fent és lent keresztszemes ív." },
+  { lap: "g", kep: "tervek/g2-kerek.webp", cim: "G2 · Forgatós", leiras: "Lendületes, ecsetvonásos piros 5 és forgó széki szoknya, fent és lent keresztszemes ív." },
   { lap: "e3", kep: "tervek/e3-sz.webp", cim: "E3 · Hímzett koszorú", leiras: "Nagy piros-fekete keresztszemes rombuszok koszorúja körbe az 50 körül, köztük apró öltésekkel." },
-  { lap: "x3", kep: "tervek/x3-sz.webp", cim: "X3 · Keresztszemes koszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
-  { lap: "y1", kep: "tervek/y1-sz.webp", cim: "Y1 · Hímzett ív fent és lent", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
+  { lap: "x3", kep: "tervek/x3-sz.webp", cim: "X3 · Rombuszkoszorú", leiras: "Piros-fekete rombuszsor körbe az 50 körül, a gyűrű szélén krémszínű öltéssor." },
+  { lap: "y1", kep: "tervek/y1-sz.webp", cim: "Y1 · Hímzett ív", leiras: "Rövid keresztszemes ív az 50 fölött és alatt, a többi tiszta." },
   { lap: "e1", kep: "tervek/e1-sz.webp", cim: "E1 · Hímzett mező", leiras: "Piros-fekete keresztszemes rombuszok az 50 fölött és alatt, az 50 tiszta fehér alapon." },
-  { lap: "c3b", kep: "tervek/c3b-sz.webp", cim: "C3b · Szürke hímzés, színes ív", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
-  { lap: "m2", kep: "tervek/m2-csillag.webp", cim: "M2 · Csillagok és öltött szoknya", leiras: "Két oldalt széki csillag a piros gyűrűn, a szoknyán körbefutó öltésvonal." },
+  { lap: "c3b", kep: "tervek/c3b-sz.webp", cim: "C3b · Szürke hímzés", leiras: "Szürke keresztszemes háttér, fent és lent színes rombuszsor; ami az 50-hez ér, szürke." },
+  { lap: "m2", kep: "tervek/m2-csillag.webp", cim: "M2 · Körben", leiras: "Két oldalt széki csillag a piros gyűrűn, a szoknyán körbefutó öltésvonal." },
 ];
 const KULD=["g","m2","f3","ck2","dv","e9"];
 const SAJAT=TERVEK.filter(t=>(t.ver||"A")==="E").map(t=>({...t,kep:"../"+t.kep,lap:t.lap?"../"+t.lap:null}));
