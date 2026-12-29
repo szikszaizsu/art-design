@@ -23,6 +23,7 @@
 .ehh-card span{display:block;margin-top:6px;color:var(--muted);font-size:1.05rem;line-height:1.5}
 .ehh-empty{border:1px dashed rgba(0,0,0,.18);border-radius:22px;padding:44px 24px;text-align:center;color:var(--muted);font-size:1.15rem}
 .ehh-text+.ehh-text{margin-top:24px}
+.ehh-text,.ehh-text *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}.ehh-text .ehh-copy{-webkit-user-select:none;user-select:none}
 .ehh-text{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:22px;padding:30px 28px}
 .ehh-text h3{font:600 1.15rem/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8f1f1f;margin:0 0 12px}
 .ehh-text h3:not(:first-child){margin-top:34px}
@@ -92,12 +93,13 @@
       <div class="ehh-text">
         <h3>A pályamű címe</h3>
         <p>Táncoló pár, rombusszal</p>
+        <button class="ehh-copy" type="button">Cím másolása</button>
         <h3>Koncepció</h3>
         <p>„Erdő, erdő, kerek erdő, / be szép madár lakja kettő” (széki népdal)</p>
         <p>Egyetlen, meg nem szakadó vonal rajzolja meg a táncoló párt, és ugyanez a vonal fut tovább a körbe és az 50-be. A tánc folyamatos, ahogy a mozgalom is ötven éve.</p>
         <p>Az első erdélyi táncházba, 1977 februárjában Kolozsváron, széki legényeket hívtak meg: tőlük tanulták a városi fiatalok a táncot. A dal két madara a pár, a kerek erdő a táncház köre.</p>
         <p>A pár piros vonala az 50 felé haladva feketébe fordul. A felirat két végén és az évszám mellett keresztszemes rombusz áll, a hímzések rácsából. Egy színnel, kis méretben is olvasható, fekvő és álló változatban is.</p>
-        <button class="ehh-copy" type="button">Szöveg másolása</button>
+        <button class="ehh-copy" type="button">Koncepció másolása</button>
       </div>
     </section>
     <section class="ehh-sec ehh-mi">
@@ -105,7 +107,7 @@
       <p class="ehh-lead">Készült-e a terv mesterséges intelligencia segítségével, és mire használtam.</p>
       <div class="ehh-text">
         <p>Igen, segédeszközként. Az ötletkeresés elején néhány vázlatlapot MI-vel generáltam (Magnific). A végleges logót vektorosan, Figmában készítettem el egy MI-asszisztens (Claude) segítségével; a koncepció, a formák, a színek és a betűk kiválasztása és minden tervezői döntés az enyém. A bemutatólapokon a „Használatban” jelenetek háttérfotói MI-vel generáltak, a logót vektorként helyeztem el rajtuk. A koncepcióleírás megfogalmazásában és a háttéranyag gyűjtésében is MI-asszisztens segített; a népdalokat hiteles forrásból ellenőriztem.</p>
-        <button class="ehh-copy" type="button">Szöveg másolása</button>
+        <button class="ehh-copy" type="button">Nyilatkozat másolása</button>
       </div>
     </section>
     <p class="ehh-note"><a class="back-link" href="../d/">← Vissza a D verzióhoz</a></p>
@@ -116,7 +118,7 @@
 </footer>
 <script src="/script.js?v=theme-1"></script>
 <script>
-document.querySelectorAll(".ehh-copy").forEach(btn=>btn.addEventListener("click",async e=>{const box=e.target.closest(".ehh-text").cloneNode(true);box.querySelector("button").remove();const txt=[...box.children].map(n=>n.textContent.trim()).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Kimásolva ✓";}catch(_){e.target.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>e.target.textContent="Szöveg másolása",2500);}));
+document.querySelectorAll(".ehh-copy").forEach(btn=>{const label=btn.textContent;btn.addEventListener("click",async()=>{const ps=[];let n=btn.previousElementSibling;while(n&&n.tagName==="P"){ps.unshift(n.textContent.trim());n=n.previousElementSibling;}const txt=ps.join("\n\n");try{await navigator.clipboard.writeText(txt);btn.textContent="Kimásolva ✓";}catch(_){btn.textContent="Nem sikerült, jelöld ki kézzel";}setTimeout(()=>btn.textContent=label,2500);});});
 </script>
 <script src="../nagyito.js?v=21"></script>
 </body></html>
