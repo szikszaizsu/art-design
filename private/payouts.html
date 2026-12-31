@@ -284,7 +284,9 @@ function ensureData(){
 ensureData();
 
 const now=new Date();
-let year=2026, mode='ho', m=(now.getFullYear()===2026)?now.getMonth():0;
+// Az aktuális évet és hónapot nyitja meg (2027. január 1-jétől automatikusan 2027)
+const nowY=now.getFullYear();
+let year=(nowY>=2026&&nowY<=2028)?nowY:2026, mode='ho', m=(year===nowY)?now.getMonth():0;
 const app=document.getElementById('app');
 
 const fmt=n=>Math.round(n).toLocaleString('hu-HU')+' lei';
