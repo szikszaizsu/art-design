@@ -193,7 +193,10 @@ const KEY='penzugy-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let st;
 try{st=JSON.parse(localStorage.getItem(KEY));}catch(e){st=null;}
-if(!st||!st[2026]||!st[2027])st=clone(SEED);
+// Üres böngésző (nincs helyi mentés): a mintaadat soha nem írhatja felül a szerveren lévőt
+const fresh=!st||!st[2026]||!st[2027];
+if(fresh)st=clone(SEED);
+let synced=!fresh;
 // Régi mentés átállítása: az azonos id-jú tételek a SEED szerinti csoportot kapják, hiányzó Laci-mezők pótlása
 function ensureData(){
   // 2027: csak a decemberig élő tételek maradnak (a 2026-ban októbertől kivettek üres sorai nem jönnek át)
@@ -282,6 +285,7 @@ function ensureData(){
   }
 }
 ensureData();
+if(fresh)st.v=0;
 
 const now=new Date();
 // Az aktuális évet és hónapot nyitja meg (2027. január 1-jétől automatikusan 2027)
@@ -309,6 +313,7 @@ function save(){
 }
 async function pushRemote(){
   pendingPut=null;
+  if(!synced)return;
   if(!st.v)st.v=Date.now();
   try{await fetch('/payouts/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(st),cache:'no-store'});}catch(e){}
 }
@@ -317,9 +322,11 @@ async function pullRemote(){
   if(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
   try{
     const r=await fetch('/payouts/api/state',{cache:'no-store'});
-    if(r.status===404){pushRemote();return;}
+    if(r.status===404){synced=true;pushRemote();return;}
     if(!r.ok)return;
     const d=await r.json();
+    if(!synced&&d&&d[2026]&&d[2027]){synced=true;st=d;ensureData();try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}render();return;}
+    synced=true;
     if(d&&d[2026]&&d[2027]&&(d.v||0)<=(st.v||0)){pushRemote();return;}
     if(d&&d[2026]&&d[2027]){
       st=d;ensureData();
