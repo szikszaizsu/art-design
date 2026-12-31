@@ -18,20 +18,11 @@ export class VisitCounter {
 // /tervezo/ link list: one JSON document, edited from the /tervezo/ page in edit mode.
 export class LinkStore {
   constructor(state) {
-    this.state = state;
     this.sql = state.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS doc (id INTEGER PRIMARY KEY, json TEXT NOT NULL)');
   }
 
   async fetch(request) {
-    // Időpontra visszaállítás (Cloudflare point-in-time recovery, 30 nap): a következő indításkor lép életbe
-    if (request.method === 'POST' && new URL(request.url).pathname === '/restore') {
-      const t = Number(new URL(request.url).searchParams.get('t'));
-      const bookmark = await this.state.storage.getBookmarkForTime(t);
-      const undo = await this.state.storage.onNextSessionRestoreBookmark(bookmark);
-      this.state.abort();
-      return new Response(undo);
-    }
     if (request.method === 'PUT') {
       const json = await request.text();
       this.sql.exec('INSERT INTO doc (id, json) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json', json);
@@ -560,37 +551,6 @@ async function handlePayoutsState(request, env, url) {
   return new Response(null, { status: 405 });
 }
 
-// Egyszeri visszaállítás (2026-12-31): az adatok a felülírás előtti állapotba.
-// /payouts/api/restore → megmutatja a mostani mentés idejét; ?t=<ms> és &go=1 → visszaállít arra az időpontra.
-async function handlePayoutsRestore(env, url) {
-  const id = env.LINKS.idFromName('payouts');
-  const html = (body) => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:20px/1.5 system-ui;background:#14171d;color:#eee;padding:24px">${body}</body>`, { headers: { ...PAYOUTS_HEADERS, 'Content-Type': 'text/html; charset=utf-8' } });
-  const fmtT = (ms) => new Date(ms).toLocaleString('hu-HU', { timeZone: 'Europe/Bucharest' });
-  const readDoc = async () => { const r = await env.LINKS.get(id).fetch(new Request('https://store/')); return r.ok ? r.json() : null; };
-  const summary = (d) => {
-    if (!d || !d[2026]) return 'nincs adat';
-    const filled = (mi) => d[2026].items.filter((i) => i.vals[mi] != null && i.vals[mi] !== 0).length;
-    return `kitöltött tételek 2026 nov.: ${filled(10)}, dec.: ${filled(11)}`;
-  };
-  const cur = await readDoc();
-  const t = Number(url.searchParams.get('t'));
-  if (!url.searchParams.get('go') || !t) {
-    const def = cur && cur.v ? cur.v - 60000 : Date.now() - 2 * 864e5;
-    return html(`<p>Mostani mentés ideje: <b>${cur && cur.v ? fmtT(cur.v) : '?'}</b> (${summary(cur)})</p>
-      <p><a style="color:#2ecc71" href="?go=1&t=${def}">Visszaállítás erre: ${fmtT(def)}</a></p>
-      <p><a style="color:#2ecc71" href="?go=1&t=${Date.parse('2026-12-30T00:00:00+02:00')}">Visszaállítás erre: 2026. 12. 30. 0:00</a></p>`);
-  }
-  try { await env.LINKS.get(id).fetch(new Request(`https://store/restore?t=${t}`, { method: 'POST' })); } catch {}
-  // Az új példány már a visszaállított adatot olvassa; frissebb időbélyeg, hogy minden eszköz ezt vegye át
-  let d = null;
-  for (let k = 0; k < 5 && !d; k++) { try { d = await readDoc(); } catch { await new Promise((r) => setTimeout(r, 300)); } }
-  if (d && d[2026] && d[2027]) {
-    d.v = Date.now();
-    await env.LINKS.get(id).fetch(new Request('https://store/', { method: 'PUT', body: JSON.stringify(d) }));
-  }
-  return html(`<p>Visszaállítva erre: <b>${fmtT(t)}</b></p><p>${summary(d)}</p><p><a style="color:#2ecc71" href="/payouts/">Vissza a Pénzügyekhez</a></p>`);
-}
-
 // BNR hivatalos EUR árfolyam (a Worker 1 órára gyorsítótárazza)
 async function handlePayoutsFx() {
   const r = await fetch('https://curs.bnr.ro/nbrfxrates.xml', { cf: { cacheTtl: 3600, cacheEverything: true } });
@@ -618,7 +578,6 @@ async function handlePayouts(request, env, url) {
     return new Response(JSON.stringify(PAYOUTS_MANIFEST), { headers: { ...PAYOUTS_HEADERS, 'Content-Type': 'application/manifest+json' } });
   }
   if (url.pathname === '/payouts/api/fx') return handlePayoutsFx();
-  if (url.pathname === '/payouts/api/restore') return handlePayoutsRestore(env, url);
   if (url.pathname === '/payouts/icon.svg') {
     return new Response(PAYOUTS_ICON, { headers: { ...PAYOUTS_HEADERS, 'Content-Type': 'image/svg+xml' } });
   }
@@ -753,7 +712,7 @@ export default {
       return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
     }
     if (url.pathname.startsWith('/tervezo/api/')) return handleTervezo(request, env, url);
-    if (['/payouts', '/payouts/', '/payouts/manifest.json', '/payouts/icon.svg', '/payouts/api/state', '/payouts/api/fx', '/payouts/api/restore'].includes(url.pathname)) return handlePayouts(request, env, url);
+    if (['/payouts', '/payouts/', '/payouts/manifest.json', '/payouts/icon.svg', '/payouts/api/state', '/payouts/api/fx'].includes(url.pathname)) return handlePayouts(request, env, url);
     if (url.pathname !== '/api/visits') return env.ASSETS.fetch(request);
     if (!['GET', 'POST'].includes(request.method)) return new Response(null, { status: 405 });
     if (request.method === 'POST' && (request.headers.get('Origin') !== url.origin || request.headers.get('X-Visit-Counter') !== '1')) {
